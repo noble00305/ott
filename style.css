@@ -284,6 +284,9 @@ a.chip:hover{border-color:var(--accent);color:var(--accent)}
 .pv-line{margin:0;font-size:15.5px;line-height:1.65}
 .pv-meta{margin:6px 0 0;color:var(--dim);font-size:13px}
 .pv-note{margin:4px 0 0;color:var(--faint);font-size:12px}
+.watch .gamsgo-work{margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.watch .gamsgo-work p{margin:0 0 6px}
+.watch .gamsgo-work a{font-weight:650}
 .watch .cheap{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:13.5px}
 .watch .cheap b{font-size:13.5px}
 .watch .cheap ol{margin:4px 0 0;padding-left:20px}
