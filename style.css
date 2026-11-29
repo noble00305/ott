@@ -147,7 +147,10 @@ font-size:15px;line-height:1.3;transition:background .2s}
 .pt-v small{font-size:14px;font-weight:600;color:var(--dim);margin-left:3px;letter-spacing:0}
 .pt-p{display:block;color:var(--dim);font-size:13px}
 .pt-g{display:inline-block;margin-top:8px;font-size:13px;font-weight:750;color:var(--board)}
-details.more{margin:26px 0 8px}details.more summary{cursor:pointer;color:var(--dim);font-size:14px}
+details.more{margin:18px 0 8px;border:1px solid var(--line);border-radius:10px;padding:0 16px;background:var(--card)}
+details.more summary{cursor:pointer;color:var(--fg);font-size:15px;font-weight:700;padding:14px 0;list-style-position:inside}
+details.more[open]{padding-bottom:12px}
+.ptile.deal .pt-v{color:#3fd28a}
 @media (max-width:760px){.ptiles{grid-template-columns:1fr 1fr;gap:10px}.pt-v{font-size:30px}.ptile{padding:12px 14px}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:6px}
 .two .olist{margin-top:0}
