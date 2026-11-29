@@ -325,6 +325,7 @@ background:var(--card);border:1px solid var(--line);border-radius:10px}
 @media (max-width:360px){.go{padding:11px 9px;font-size:13.5px}}
 .guide-body{font-size:14.5px;line-height:1.7}
 .guide-body table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13.5px;display:block;overflow-x:auto}
+.guide-body th,.guide-body td{min-width:76px}.guide-body th{white-space:nowrap}   /* 11-30 폰 390px 에서 7칸 표가 세로 글자로 찌그러짐 → 가로로 밀어 보게 */
 .guide-body th,.guide-body td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .faq{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:6px}
 .faq summary{cursor:pointer;font-weight:600;font-size:14.5px}
