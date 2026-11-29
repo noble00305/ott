@@ -5,7 +5,7 @@
 <title>백스피릿 출연진·OTT | 넷플릭스 최고 5위</title>
 <meta name="description" content="출연 백종원 · 한국에서 보는 곳 넷플릭스. 백스피릿은 넷플릭스 한국 주간 TOP10에 2021-10-03 주간에 처음 올라 총 2주 들었고, 최고 5위를 기록했습니다. 마지막으로 든 주는 2021-10-10입니다.">
 <link rel="stylesheet" href="../assets/fonts/pretendard/pv.css">
-<link rel="stylesheet" href="../style.css?v=7a5b555d">
+<link rel="stylesheet" href="../style.css?v=52da3bcb">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://ottchart.com/works/paik-s-spirit-tv.html">
 <meta property="og:type" content="article">
@@ -26,14 +26,16 @@
 
 그가 각계각층의 셀럽과 함께 술잔을 기울인다. 인생, 음식, 술에 대한 이야기를 안주 삼아.
 
-2021년 10월 Netflix에서 방영을 시작한 토크쇼.</p><p class="via">TMDB 한국어 소개</p></section><section class="rv" id="rv" data-w="paik-s-spirit-tv"><h3>백스피릿 한줄평 <span class="rv-sum"></span></h3><form autocomplete="off"><span class="rv-stars" aria-label="별점"><button type="button" aria-label="1점">★</button><button type="button" aria-label="2점">★</button><button type="button" aria-label="3점">★</button><button type="button" aria-label="4점">★</button><button type="button" aria-label="5점">★</button></span><input name="t" maxlength="100" placeholder="이 작품 어땠나요? 한 줄로 (스포일러 없이)" required><button class="rv-go" type="submit">남기기</button></form><p class="rv-msg"></p><ul class="rv-list"></ul><script>(function(){var b=document.getElementById('rv');if(!b)return;
+2021년 10월 Netflix에서 방영을 시작한 토크쇼.</p><p class="via">TMDB 한국어 소개</p></section><section class="rv" id="rv" data-w="paik-s-spirit-tv"><h3>백스피릿 한줄평 <span class="rv-sum"></span></h3><form autocomplete="off"><span class="rv-stars" aria-label="별점"><button type="button" aria-label="1점">★</button><button type="button" aria-label="2점">★</button><button type="button" aria-label="3점">★</button><button type="button" aria-label="4점">★</button><button type="button" aria-label="5점">★</button></span><input name="t" maxlength="100" placeholder="이 작품 어땠나요? 한 줄로 (스포일러 없이)" required><button class="rv-go" type="submit">남기기</button></form><p class="rv-msg"></p><ul class="rv-list"></ul><button type="button" class="rv-more" hidden></button><script>(function(){var b=document.getElementById('rv');if(!b)return;
 if(!/ottchart\.com$|ottchart\.pages\.dev$|^127\.0\.0\.1$|^localhost$/.test(location.hostname)){b.hidden=true;return}
 var w=b.getAttribute('data-w'),L=b.querySelector('.rv-list'),H=b.querySelector('.rv-sum'),F=b.querySelector('form'),M=b.querySelector('.rv-msg'),st=0;
 function star(n){return '★★★★★'.slice(0,n)+'<i>'+'★★★★★'.slice(n)+'</i>'}
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
 function load(){fetch('/api/reviews?w='+w).then(function(r){return r.json()}).then(function(j){
  H.innerHTML=j.n?'<b>★ '+j.avg.toFixed(1)+'</b> · '+j.n+'명':'아직 한줄평이 없습니다 · 처음으로 남겨 주세요';
- L.innerHTML=j.items.map(function(x){return '<li><span class="rv-st">'+star(x.s)+'</span><span class="rv-t">'+esc(x.t)+'</span><span class="rv-d">'+x.d+'</span></li>'}).join('')}).catch(function(){})}
+ L.innerHTML=j.items.map(function(x){return '<li><span class="rv-st">'+star(x.s)+'</span><span class="rv-t">'+esc(x.t)+'</span><span class="rv-d">'+x.d+'</span></li>'}).join('');
+ var m=b.querySelector('.rv-more');if(j.items.length>5){m.hidden=false;m.textContent='한줄평 '+(j.items.length-5)+'개 더 보기'}else m.hidden=true}).catch(function(){})}
+b.querySelector('.rv-more').onclick=function(){L.classList.add('all');this.hidden=true};
 [].forEach.call(F.querySelectorAll('.rv-stars button'),function(x,i){x.onclick=function(){st=i+1;
  [].forEach.call(F.querySelectorAll('.rv-stars button'),function(y,k){y.classList.toggle('on',k<st)})}});
 F.onsubmit=function(ev){ev.preventDefault();var t=F.t.value.trim();if(!st){M.textContent='별점을 골라 주세요';return}

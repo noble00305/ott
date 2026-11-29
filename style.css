@@ -362,7 +362,9 @@ flex-shrink:0;background:var(--line);box-shadow:0 12px 32px #0009}
 .rv-list{list-style:none;padding:0;margin:8px 0 0}
 .rv-list li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
 .rv-st{color:var(--board);white-space:nowrap;font-size:13px}.rv-st i{color:#3a4a66;font-style:normal}
-.rv-t{flex:1}.rv-d{color:var(--faint);font-size:12px;white-space:nowrap}
+.rv-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.rv-list:not(.all) li:nth-child(n+6){display:none}
+.rv-more{margin-top:6px;font:inherit;font-size:14px;color:var(--dim);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0}.rv-d{color:var(--faint);font-size:12px;white-space:nowrap}
 .story p{font-size:17px;line-height:1.8;margin:0}
 .work-sum{font-size:16px;line-height:1.65;margin:10px 0 0;color:var(--fg)}
 /* ── 어디서 보나 ── 제공처 칩 → 요금·할인 해당 서비스로. 없으면 없다고 쓴다 ── */
