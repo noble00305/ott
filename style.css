@@ -178,20 +178,19 @@ border-radius:99px;background:var(--card)}
 .dl .via a{font-size:12px}
 .share-more{margin-top:8px}
 .page-h{margin-top:18px}
-.partner-hero{margin:14px 0 8px;padding:18px 18px 14px;border:2px solid var(--up);border-radius:14px;
-background:linear-gradient(135deg,#17352b 0%,var(--card) 70%)}
-.ph-kicker{font-size:13px;color:var(--up);font-weight:650}
+.partner-hero{margin:14px 0 8px;padding:16px 16px 14px;border-top:2px solid var(--board);background:#0f2140}
+.ph-kicker{font-size:13px;color:var(--board);font-weight:650}
 .ph-title{margin:4px 0 6px;font-size:21px;line-height:1.3}
 .ph-body{margin:0 0 12px;font-size:15px;line-height:1.6}
 .ph-rows{display:grid;gap:6px;margin:10px 0 6px;max-width:560px}
-.ph-row{display:flex;align-items:baseline;gap:10px;padding:8px 12px;background:#0f1a16;border-radius:8px}
+.ph-row{display:flex;align-items:baseline;gap:10px;padding:8px 12px;background:var(--bg);border-radius:8px}
 .ph-svc{flex:1;font-weight:650;font-size:15px;min-width:0}
 .ph-svc small{display:block;font-weight:400;font-size:11.5px;color:var(--faint)}
 .ph-was{font-size:13px;color:var(--faint);text-decoration:line-through;white-space:nowrap}
 .ph-now{font-size:19px;font-weight:750;color:var(--up);white-space:nowrap}
 .ph-now small{font-size:12px;font-weight:400;color:var(--dim)}
 .ph-when{margin:0 0 12px;font-size:12px;color:var(--faint)}
-.cta{display:inline-block;background:var(--up);color:#0c1a14;font-weight:750;font-size:16px;
+.cta{display:inline-block;background:var(--board);color:#10203a;font-weight:750;font-size:16px;
 padding:11px 22px;border-radius:10px;text-decoration:none}
 .cta:hover{filter:brightness(1.08)}
 .ph-warn{margin:12px 0 0;font-size:13px;color:var(--new)}
@@ -358,15 +357,16 @@ border:1px solid var(--line);border-radius:8px;font-family:inherit;cursor:pointe
 .ocard h3 a:hover{color:var(--accent)}
 .ocard h3 .n{color:var(--dim);font-weight:400;font-size:12.5px;margin-left:6px}
 .tabs{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px;font-size:13px}
-.tabs a{text-decoration:none;padding:2px 10px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
-.tabs a[aria-current=page]{background:var(--one);border-color:var(--accent);font-weight:650}
-.olist{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:8px}
-.orow{display:grid;grid-template-columns:24px 28px minmax(0,1fr) auto;gap:8px;align-items:center;
-padding:5px 10px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;font-size:13.5px;line-height:1.3}
+.tabs a{text-decoration:none;padding:4px 11px;border:1px solid var(--line);border-radius:99px;color:var(--dim)}
+.tabs a:hover{color:var(--fg)}
+.tabs a[aria-current=page]{background:var(--fg);border-color:var(--fg);color:#10203a;font-weight:750}
+.olist{border-top:2px solid var(--board);margin-top:10px}
+.orow{display:grid;grid-template-columns:36px 34px minmax(0,1fr) auto;gap:10px;align-items:center;
+padding:7px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;font-size:14.5px;line-height:1.3}
 .orow:last-child{border-bottom:none}
 .orow:hover .title{color:var(--accent)}
-.orow .n{text-align:right;color:var(--dim);font-weight:650;font-size:13px;font-variant-numeric:tabular-nums}
-.orow .po{width:28px;height:42px;border-radius:3px;background:var(--line);object-fit:cover;display:block}
+.orow .n{text-align:right;color:var(--fg);font:800 26px/1 var(--num);font-variant-numeric:tabular-nums}
+.orow .po{width:34px;height:51px;border-radius:4px;background:var(--line);object-fit:cover;display:block}
 .orow .po.none{background:transparent;border:1px solid var(--line)}
 .orow .ot{min-width:0;overflow-wrap:anywhere}
 .orow .om{display:block;color:var(--dim);font-size:12px;margin-top:1px}
@@ -426,6 +426,7 @@ background:transparent;border:1px solid var(--line);border-radius:8px;cursor:poi
  .pick button{font-size:13px;padding:5px 8px}
  .pick.kinds button{padding:4px 9px}
  /* 순위 기록 배지는 제목 아래 줄로 — 제목 폭을 먼저 확보한다 */
- .orow{grid-template-columns:20px 28px minmax(0,1fr);gap:6px;padding:5px 8px}
+ .orow{grid-template-columns:30px 30px minmax(0,1fr);gap:8px;padding:6px 0}
+ .orow .n{font-size:22px}.orow .po{width:30px;height:45px}
  .orow .rec,.orow .ext{grid-column:3}
 }
