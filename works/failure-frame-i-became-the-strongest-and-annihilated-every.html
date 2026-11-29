@@ -25,13 +25,13 @@
 
 여신 비시스에 의해 생존율 제로의 유적에 폐기된 토우카는 절망의 나락에 빠지면서도 자신의 스킬을 구사해 마물을 속속 유린한다. 빛도 들지 않는 어둠의 밑바닥에서, 토우카의 마음속을 오가는 생각은 단 하나였다.
 
-“만약 살아 돌아가면 각오해라.” 일찍이 존재감 제로였던 E급 용사가 절대무적에 이르는 역습담, 개막.</p><p class="via">TMDB 한국어 소개</p></section><section class="rv" id="rv" data-w="failure-frame-i-became-the-strongest-and-annihilated-every"><h3>폐급 【상태 이상 스킬】로 최강이 된 내가 모든 것을 유린하기까지 한줄평 <span class="rv-sum"></span></h3><form autocomplete="off"><span class="rv-stars" aria-label="별점"><button type="button" aria-label="1점">★</button><button type="button" aria-label="2점">★</button><button type="button" aria-label="3점">★</button><button type="button" aria-label="4점">★</button><button type="button" aria-label="5점">★</button></span><input name="t" maxlength="100" placeholder="이 작품 어땠나요? 한 줄로 (스포일러 없이)" required><button class="rv-go" type="submit">남기기</button></form><p class="rv-msg"></p><ul class="rv-list"></ul><button type="button" class="rv-more" hidden></button><script>(function(){var b=document.getElementById('rv');if(!b)return;
+“만약 살아 돌아가면 각오해라.” 일찍이 존재감 제로였던 E급 용사가 절대무적에 이르는 역습담, 개막.</p><p class="via">TMDB 한국어 소개</p></section><section class="rv" id="rv" data-w="failure-frame-i-became-the-strongest-and-annihilated-every"><h3>폐급 【상태 이상 스킬】로 최강이 된 내가 모든 것을 유린하기까지 봤다면 별점 <span class="rv-sum"></span></h3><form autocomplete="off"><span class="rv-stars" aria-label="별점"><button type="button" aria-label="1점">★</button><button type="button" aria-label="2점">★</button><button type="button" aria-label="3점">★</button><button type="button" aria-label="4점">★</button><button type="button" aria-label="5점">★</button></span><input name="t" maxlength="100" placeholder="한 줄 남기기 (선택 · 스포일러 없이)"><button class="rv-go" type="submit">남기기</button></form><p class="rv-msg"></p><ul class="rv-list"></ul><button type="button" class="rv-more" hidden></button><script>(function(){var b=document.getElementById('rv');if(!b)return;
 if(!/ottchart\.com$|ottchart\.pages\.dev$|^127\.0\.0\.1$|^localhost$/.test(location.hostname)){b.hidden=true;return}
 var w=b.getAttribute('data-w'),L=b.querySelector('.rv-list'),H=b.querySelector('.rv-sum'),F=b.querySelector('form'),M=b.querySelector('.rv-msg'),st=0;
 function star(n){return '★★★★★'.slice(0,n)+'<i>'+'★★★★★'.slice(n)+'</i>'}
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
 function load(){fetch('/api/reviews?w='+w).then(function(r){return r.json()}).then(function(j){
- H.innerHTML=j.n?'<b>★ '+j.avg.toFixed(1)+'</b> · '+j.n+'명':'아직 한줄평이 없습니다 · 처음으로 남겨 주세요';
+ H.innerHTML=j.n?'<b>★ '+j.avg.toFixed(1)+'</b> · '+j.n+'명 참여':'별만 눌러도 남습니다 · 첫 별점을 남겨 주세요';
  L.innerHTML=j.items.map(function(x){return '<li><span class="rv-st">'+star(x.s)+'</span><span class="rv-t">'+esc(x.t)+'</span><span class="rv-d">'+x.d+'</span></li>'}).join('');
  var m=b.querySelector('.rv-more');if(j.items.length>5){m.hidden=false;m.textContent='한줄평 '+(j.items.length-5)+'개 더 보기'}else m.hidden=true}).catch(function(){})}
 b.querySelector('.rv-more').onclick=function(){L.classList.add('all');this.hidden=true};
