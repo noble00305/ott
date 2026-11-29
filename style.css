@@ -348,8 +348,10 @@ flex-shrink:0;background:var(--line);box-shadow:0 12px 32px #0009}
 .detail td,.detail th{overflow-wrap:anywhere}
 .detail .meta{white-space:normal}
 .work-meta{color:var(--dim);font-size:13px;margin:4px 0 0}
-.story p{font-size:16px;line-height:1.75;max-width:68ch;margin:6px 0}
-.work-sum{font-size:15px;line-height:1.6;margin:10px 0 0;max-width:60ch;color:var(--fg)}
+.story{margin:28px 0 8px;padding:22px 26px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.story h3{margin:0 0 6px}
+.story p{font-size:17px;line-height:1.8;margin:0}
+.work-sum{font-size:16px;line-height:1.65;margin:10px 0 0;color:var(--fg)}
 /* ── 어디서 보나 ── 제공처 칩 → 요금·할인 해당 서비스로. 없으면 없다고 쓴다 ── */
 .watch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:12px 0 4px}
 .watch h3{margin:0 0 6px;color:var(--fg)}
@@ -363,7 +365,7 @@ a.chip:hover{border-color:var(--accent);color:var(--accent)}
 /* ── 출연진 (10-30) ── 넷플릭스 한국 표기 그대로 · 배역 없음 ── */
 .cast{margin:12px 0 4px}
 .cast h3{margin:0 0 6px}
-.cast-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px 10px}
+.cast-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:4px 10px}
 .cast-list li{font-size:14px;padding:3px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .cast .via{color:var(--dim);font-size:12px;margin-top:6px;overflow-wrap:anywhere}
 /* ── 미리보기 ── 공식 줄거리 기반 1인칭 한 줄(09-28 사용자 「본 것 같은 느낌」). 직접 본 후기가 아님을 늘 밝힌다 ── */
@@ -461,7 +463,12 @@ background:transparent;border:1px solid var(--line);border-radius:8px;cursor:poi
 .pick.kinds button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:#10203a}
 .row[hidden],.sec[hidden]{display:none}
 /* 11-29 작품 쪽 머리: 왼쪽 큰 포스터 · 오른쪽 제목·기록·볼 곳·CTA */
-.whead{display:grid;grid-template-columns:320px minmax(0,1fr);gap:36px;align-items:start;margin:24px 0 8px}
+/* 11-29 대표님 「레이아웃이 딱 떨어졌으면」 — 포스터와 오른쪽 칸 위아래를 맞춘다(포스터가 오른쪽 높이만큼 늘어남 · 버튼은 맨 아래) */
+.whead{display:grid;grid-template-columns:380px minmax(0,1fr);gap:36px;align-items:stretch;margin:24px 0 8px}
+.whead>.wposter{height:100%;min-height:100%;aspect-ratio:auto}
+.wside{display:flex;flex-direction:column}
+.wside>.cta-main{margin-top:auto}
+.wside>.cta-main:not(:first-child){margin-top:auto}
 .wposter{width:100%;aspect-ratio:2/3;height:auto;object-fit:cover;border-radius:14px;background:var(--card);
 box-shadow:0 24px 60px #0009;display:block}
 .wside{min-width:0}
@@ -543,7 +550,9 @@ color:var(--fg);font-size:18px;cursor:pointer}
  .hm{font-size:14px}
  .home-title .n{display:block;margin:2px 0 0}
  .work-head{gap:14px;align-items:flex-end}.work-poster{width:118px;height:177px}
- .whead{grid-template-columns:128px minmax(0,1fr);gap:16px;margin-top:16px}
+ .whead{grid-template-columns:128px minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+ .whead>.wposter{height:auto;aspect-ratio:2/3}
+ .story{padding:16px}
  .wside{display:contents}
  .wside>*:not(.work-title){grid-column:1/-1}
  .wside .work-title{align-self:end}
