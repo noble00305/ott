@@ -326,6 +326,7 @@ flex-shrink:0;background:var(--line);box-shadow:0 12px 32px #0009}
 .detail td,.detail th{overflow-wrap:anywhere}
 .detail .meta{white-space:normal}
 .work-meta{color:var(--dim);font-size:13px;margin:4px 0 0}
+.story p{font-size:16px;line-height:1.75;max-width:68ch;margin:6px 0}
 .work-sum{font-size:15px;line-height:1.6;margin:10px 0 0;max-width:60ch;color:var(--fg)}
 /* ── 어디서 보나 ── 제공처 칩 → 요금·할인 해당 서비스로. 없으면 없다고 쓴다 ── */
 .watch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:12px 0 4px}
