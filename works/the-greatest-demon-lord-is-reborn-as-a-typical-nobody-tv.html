@@ -5,7 +5,7 @@
 <title>사상 최강의 대마왕, 마을 사람 A로 전생하다 출연진 | 넷플릭스 9위</title>
 <meta name="description" content="12부작 · 출연 후카마치 토시나리·마루오카 와카나 · 한국에서 보는 곳 넷플릭스·왓챠·티빙. 사상 최강의 대마왕, 마을 사람 A로 전생하다는 넷플릭스 한국 주간 TOP10에 2024-04-21 주간에 처음 올라 총 1주 들었고, 최고 9위를 기록했습니다. 마지막으로 든 주는 2024-04-21입니다.">
 <link rel="stylesheet" href="../assets/fonts/pretendard/pv.css">
-<link rel="stylesheet" href="../style.css?v=52da3bcb">
+<link rel="stylesheet" href="../style.css?v=ddc8e5de">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://ottchart.com/works/the-greatest-demon-lord-is-reborn-as-a-typical-nobody-tv.html">
 <meta property="og:type" content="article">
@@ -32,9 +32,9 @@
 
 전 &#x27;마왕&#x27;은 평온하고 평범한 삶을 누릴 수 있을까?
 
-파란만장한 마왕님의 학원 영웅 판타지 개막!</p><p class="via">TMDB 한국어 소개</p></section><section class="rv" id="rv" data-w="the-greatest-demon-lord-is-reborn-as-a-typical-nobody-tv"><h3>사상 최강의 대마왕, 마을 사람 A로 전생하다 봤다면 별점 <span class="rv-sum"></span></h3><form autocomplete="off"><span class="rv-stars" aria-label="별점"><button type="button" aria-label="1점">★</button><button type="button" aria-label="2점">★</button><button type="button" aria-label="3점">★</button><button type="button" aria-label="4점">★</button><button type="button" aria-label="5점">★</button></span><input name="t" maxlength="100" placeholder="한 줄 남기기 (선택 · 스포일러 없이)"><button class="rv-go" type="submit">남기기</button></form><p class="rv-msg"></p><ul class="rv-list"></ul><button type="button" class="rv-more" hidden></button><script>(function(){var b=document.getElementById('rv');if(!b)return;
+파란만장한 마왕님의 학원 영웅 판타지 개막!</p><p class="via">TMDB 한국어 소개</p></section><section class="rv" id="rv" data-w="the-greatest-demon-lord-is-reborn-as-a-typical-nobody-tv" data-n="사상 최강의 대마왕, 마을 사람 A로 전생하다" data-i="assets/posters_m/e6YK7y4C6bGFsuy7hdGYowBvlMX.jpg"><h3>사상 최강의 대마왕, 마을 사람 A로 전생하다 봤다면 별점 <span class="rv-sum"></span></h3><form autocomplete="off"><span class="rv-stars" aria-label="별점"><button type="button" aria-label="1점">★</button><button type="button" aria-label="2점">★</button><button type="button" aria-label="3점">★</button><button type="button" aria-label="4점">★</button><button type="button" aria-label="5점">★</button></span><input name="t" maxlength="100" placeholder="한 줄 남기기 (선택 · 스포일러 없이)"><button class="rv-go" type="submit">남기기</button></form><p class="rv-msg"></p><ul class="rv-list"></ul><button type="button" class="rv-more" hidden></button><script>(function(){var b=document.getElementById('rv');if(!b)return;
 if(!/ottchart\.com$|ottchart\.pages\.dev$|^127\.0\.0\.1$|^localhost$/.test(location.hostname)){b.hidden=true;return}
-var w=b.getAttribute('data-w'),L=b.querySelector('.rv-list'),H=b.querySelector('.rv-sum'),F=b.querySelector('form'),M=b.querySelector('.rv-msg'),st=0;
+var w=b.getAttribute('data-w'),N=b.getAttribute('data-n')||'',I=b.getAttribute('data-i')||'',L=b.querySelector('.rv-list'),H=b.querySelector('.rv-sum'),F=b.querySelector('form'),M=b.querySelector('.rv-msg'),st=0;
 function star(n){return '★★★★★'.slice(0,n)+'<i>'+'★★★★★'.slice(n)+'</i>'}
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
 function load(){fetch('/api/reviews?w='+w).then(function(r){return r.json()}).then(function(j){
@@ -46,7 +46,7 @@ b.querySelector('.rv-more').onclick=function(){L.classList.add('all');this.hidde
  [].forEach.call(F.querySelectorAll('.rv-stars button'),function(y,k){y.classList.toggle('on',k<st)})}});
 F.onsubmit=function(ev){ev.preventDefault();var t=F.t.value.trim();if(!st){M.textContent='별점을 골라 주세요';return}
  F.querySelector('.rv-go').disabled=true;
- fetch('/api/reviews',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({w:w,s:st,t:t})})
+ fetch('/api/reviews',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({w:w,s:st,t:t,n:N,i:I})})
  .then(function(r){return r.json()}).then(function(j){F.querySelector('.rv-go').disabled=false;
   if(j.ok){M.textContent='남겨 주셔서 고맙습니다';F.t.value='';if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'review-post',event:true});load()}else M.textContent=j.why||'다시 시도해 주세요'})
  .catch(function(){F.querySelector('.rv-go').disabled=false;M.textContent='다시 시도해 주세요'})};

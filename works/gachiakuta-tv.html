@@ -5,7 +5,7 @@
 <title>가치아쿠타 출연진·몇부작·OTT | 넷플릭스 최고 8위</title>
 <meta name="description" content="24부작 · 출연 이치카와 아오이·코니시 카츠유키·하나모리 유미리 · 한국에서 보는 곳 넷플릭스·왓챠·티빙. 가치아쿠타는 넷플릭스 한국 주간 TOP10에 2025-07-20 주간에 처음 올라 총 1주 들었고, 최고 8위를 기록했습니다. 마지막으로 든 주는 2025-07-20입니다.">
 <link rel="stylesheet" href="../assets/fonts/pretendard/pv.css">
-<link rel="stylesheet" href="../style.css?v=52da3bcb">
+<link rel="stylesheet" href="../style.css?v=ddc8e5de">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://ottchart.com/works/gachiakuta-tv.html">
 <meta property="og:type" content="article">
@@ -28,9 +28,9 @@
 
 나락에서 &#x27;청소부&#x27; 엔진과 만난 루도는 세계의 진실을 엿보고 사물에 목숨을 주고 힘을 끌어내는 능력을 발현시킨다.
 
-모든것은 똥같은 세상을 바꾸기 위해서--!!</p><p class="via">TMDB 한국어 소개</p></section><section class="rv" id="rv" data-w="gachiakuta-tv"><h3>가치아쿠타 봤다면 별점 <span class="rv-sum"></span></h3><form autocomplete="off"><span class="rv-stars" aria-label="별점"><button type="button" aria-label="1점">★</button><button type="button" aria-label="2점">★</button><button type="button" aria-label="3점">★</button><button type="button" aria-label="4점">★</button><button type="button" aria-label="5점">★</button></span><input name="t" maxlength="100" placeholder="한 줄 남기기 (선택 · 스포일러 없이)"><button class="rv-go" type="submit">남기기</button></form><p class="rv-msg"></p><ul class="rv-list"></ul><button type="button" class="rv-more" hidden></button><script>(function(){var b=document.getElementById('rv');if(!b)return;
+모든것은 똥같은 세상을 바꾸기 위해서--!!</p><p class="via">TMDB 한국어 소개</p></section><section class="rv" id="rv" data-w="gachiakuta-tv" data-n="가치아쿠타" data-i="assets/posters_m/RxuL7KuFoOzHC0htjtLGxJEGGx.jpg"><h3>가치아쿠타 봤다면 별점 <span class="rv-sum"></span></h3><form autocomplete="off"><span class="rv-stars" aria-label="별점"><button type="button" aria-label="1점">★</button><button type="button" aria-label="2점">★</button><button type="button" aria-label="3점">★</button><button type="button" aria-label="4점">★</button><button type="button" aria-label="5점">★</button></span><input name="t" maxlength="100" placeholder="한 줄 남기기 (선택 · 스포일러 없이)"><button class="rv-go" type="submit">남기기</button></form><p class="rv-msg"></p><ul class="rv-list"></ul><button type="button" class="rv-more" hidden></button><script>(function(){var b=document.getElementById('rv');if(!b)return;
 if(!/ottchart\.com$|ottchart\.pages\.dev$|^127\.0\.0\.1$|^localhost$/.test(location.hostname)){b.hidden=true;return}
-var w=b.getAttribute('data-w'),L=b.querySelector('.rv-list'),H=b.querySelector('.rv-sum'),F=b.querySelector('form'),M=b.querySelector('.rv-msg'),st=0;
+var w=b.getAttribute('data-w'),N=b.getAttribute('data-n')||'',I=b.getAttribute('data-i')||'',L=b.querySelector('.rv-list'),H=b.querySelector('.rv-sum'),F=b.querySelector('form'),M=b.querySelector('.rv-msg'),st=0;
 function star(n){return '★★★★★'.slice(0,n)+'<i>'+'★★★★★'.slice(n)+'</i>'}
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
 function load(){fetch('/api/reviews?w='+w).then(function(r){return r.json()}).then(function(j){
@@ -42,7 +42,7 @@ b.querySelector('.rv-more').onclick=function(){L.classList.add('all');this.hidde
  [].forEach.call(F.querySelectorAll('.rv-stars button'),function(y,k){y.classList.toggle('on',k<st)})}});
 F.onsubmit=function(ev){ev.preventDefault();var t=F.t.value.trim();if(!st){M.textContent='별점을 골라 주세요';return}
  F.querySelector('.rv-go').disabled=true;
- fetch('/api/reviews',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({w:w,s:st,t:t})})
+ fetch('/api/reviews',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({w:w,s:st,t:t,n:N,i:I})})
  .then(function(r){return r.json()}).then(function(j){F.querySelector('.rv-go').disabled=false;
   if(j.ok){M.textContent='남겨 주셔서 고맙습니다';F.t.value='';if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'review-post',event:true});load()}else M.textContent=j.why||'다시 시도해 주세요'})
  .catch(function(){F.querySelector('.rv-go').disabled=false;M.textContent='다시 시도해 주세요'})};
