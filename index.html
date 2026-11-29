@@ -48,6 +48,7 @@ function render(){
   [].forEach.call(nf.querySelectorAll('.sec'),function(sec){var n=0;
    [].forEach.call(sec.querySelectorAll('.row'),function(r){var v=st.k==='all'||r.dataset.kind===st.k;r.hidden=!v;n+=v});
    sec.hidden=!n;shown+=n});
+  nf.hidden=!shown;  // 11-29 이번 주 TOP10 에 그 분류가 0편이면 큰 포스터 판까지 통째로 숨긴다(빈 판·빈 칸 버튼이 남아 모양이 깨졌다)
   if(st.k==='all'){alt.hidden=true;alt.innerHTML='';return}
   need(function(){alt.hidden=false;
    alt.innerHTML=(shown?'':'<p class="state">이번 주 넷플릭스 TOP10 의 '+KL[st.k]+': 0편. 아래는 넷플릭스에서 볼 수 있는 '+KL[st.k]+' 인기작입니다.</p>')+

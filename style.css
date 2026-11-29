@@ -422,6 +422,8 @@ font-size:14px;padding:10px 16px;border-radius:99px;text-decoration:none;box-sha
 .pv-one{font-size:18px;font-weight:600;line-height:1.65;letter-spacing:-.015em;margin:28px 0 0;max-width:62ch}
 /* 11-29 사장님 「왼쪽에 개큰 포스터 · 자동으로 휙휙 · 오른쪽에 지금 뷰」 */
 .board{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start;margin-top:14px}
+.board[hidden]{display:none}
+.sec[hidden]+.cta-bar{display:none}
 .hcol{position:sticky;top:12px}
 .hcol .cta-main{margin-top:14px}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px;
