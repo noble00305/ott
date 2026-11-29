@@ -350,6 +350,19 @@ flex-shrink:0;background:var(--line);box-shadow:0 12px 32px #0009}
 .work-meta{color:var(--dim);font-size:13px;margin:4px 0 0}
 .story{margin:28px 0 8px;padding:22px 26px;background:var(--card);border:1px solid var(--line);border-radius:14px}
 .story h3{margin:0 0 6px}
+.rv{margin:18px 0 8px;padding:20px 24px;border:1px solid var(--line);border-radius:14px}
+.rv h3{margin:0 0 10px}.rv-sum{font-size:14px;font-weight:500;color:var(--dim);margin-left:6px}.rv-sum b{color:var(--board)}
+.rv form{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rv-stars button{font-size:26px;line-height:1;background:none;border:0;color:#3a4a66;cursor:pointer;padding:0 1px}
+.rv-stars button.on{color:var(--board)}
+.rv input{flex:1;min-width:200px;font:inherit;font-size:15px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.rv-go{font:inherit;font-weight:700;padding:11px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.rv-go:hover{border-color:var(--fg)}
+.rv-msg{margin:6px 0 0;font-size:13px;color:var(--board);min-height:1em}
+.rv-list{list-style:none;padding:0;margin:8px 0 0}
+.rv-list li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.rv-st{color:var(--board);white-space:nowrap;font-size:13px}.rv-st i{color:#3a4a66;font-style:normal}
+.rv-t{flex:1}.rv-d{color:var(--faint);font-size:12px;white-space:nowrap}
 .story p{font-size:17px;line-height:1.8;margin:0}
 .work-sum{font-size:16px;line-height:1.65;margin:10px 0 0;color:var(--fg)}
 /* ── 어디서 보나 ── 제공처 칩 → 요금·할인 해당 서비스로. 없으면 없다고 쓴다 ── */
