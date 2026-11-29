@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://noble00305.github.io/ott/sitemap.xml
-Sitemap: https://noble00305.github.io/ott/sitemap-money.xml
+Sitemap: https://ottchart.com/sitemap.xml
+Sitemap: https://ottchart.com/sitemap-money.xml
