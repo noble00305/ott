@@ -529,6 +529,7 @@ box-shadow:0 24px 60px #0009;display:block}
 .cta-btn{display:inline-block;background:var(--board);color:#10203a;font-weight:800;font-size:17px;padding:13px 26px;
 border-radius:10px;text-decoration:none}
 .cta-btn:hover{filter:brightness(1.07)}
+.aff-note{margin:0 0 10px;font-size:12px;line-height:1.5;color:var(--faint)}
 .cta-fine{margin:12px 0 0;font-size:12px;color:var(--faint)}
 .cta-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0;
 padding:14px 18px;border-radius:12px;background:var(--one)}
