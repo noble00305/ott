@@ -449,6 +449,7 @@ padding:9px 16px;border-radius:8px;margin:2px 0 4px}
 .ch-card{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;background:var(--card);
 border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
 .ch-card .work-poster{width:54px;height:81px;border-radius:5px;object-fit:cover}
+.hub-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:18px 0 6px}.hub-chips .btn2{padding:6px 11px;font-size:13.5px}.hub-chips .note{width:100%;margin:0}
 .rec{display:grid;grid-template-columns:1fr;gap:10px}.rec .ch-card{grid-template-columns:104px minmax(0,1fr);gap:14px;margin:0;align-items:start}
 .rec .ch-card .work-poster{width:104px;height:156px;border-radius:8px}.rec .ch-card h3{font-size:17px}
 .rec .pv-line{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55}
