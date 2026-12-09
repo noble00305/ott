@@ -79,7 +79,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){
 function row(x,i,id){
  var po=x[3]?'<img class="po" loading="lazy" alt="" width="154" height="231" src="assets/posters/'+esc(x[3])+'">'
   :'<span class="po none" aria-hidden="true"></span>';
- return '<a class="orow"'+(id?' id="a-'+i+'"':'')+' href="'+esc(x[4])+'"'+(x[5]?' rel="noopener noreferrer" target="_blank"':'')+'>'+
+ return '<a class="orow"'+(id?' id="a-'+i+'"':'')+' href="'+esc(x[5]?x[4]:String(x[4]).replace(/[.]html(#|$)/,'$1'))+'"'+(x[5]?' rel="noopener noreferrer" target="_blank"':'')+'>'+
   '<span class="n">'+(i+1)+'</span>'+po+'<span class="ot"><span class="title">'+esc(x[0])+'</span>'+
   (x[1]?' <span class="en">'+esc(x[1])+'</span>':'')+'<span class="om">'+esc(x[2])+'</span></span>'+
   (x[6]?'<span class="rec">넷플릭스 한국 최고 '+x[6]+'위</span>':x[5]?'<span class="ext">제공처 ↗</span>':'')+'</a>'}
@@ -91,7 +91,7 @@ function list(slug,k){
   '<p class="note"><a href="ott/'+slug+(k==='all'?'':'-'+k)+'">'+esc(o.n)+' '+KL[k]+' '+c.c.toLocaleString()+
   '편 전체 보기 →</a></p>'}
 function slide(x,i){var ex=x[5]?' rel="noopener noreferrer" target="_blank"':'';
- return '<a class="slide" href="'+esc(x[4])+'"'+ex+' data-row="a-'+i+'"'+(i?' tabindex="-1"':'')+'>'+
+ return '<a class="slide" href="'+esc(x[5]?x[4]:String(x[4]).replace(/[.]html(#|$)/,'$1'))+'"'+ex+' data-row="a-'+i+'"'+(i?' tabindex="-1"':'')+'>'+
   '<img src="'+esc(x[7])+'" alt="" width="500" height="750"'+(i?' loading="lazy"':'')+'>'+
   '<span class="cap"><b class="hn">'+(i+1)+'</b><span class="hk">'+esc(x[2])+'</span><strong>'+esc(x[0])+'</strong>'+
   (x[6]?'<span class="hm">넷플릭스 한국 최고 <b>'+x[6]+'위</b></span>':'')+'</span></a>'}
