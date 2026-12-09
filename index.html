@@ -29,7 +29,7 @@
 if(!/ottchart\.com$|ottchart\.pages\.dev$|^127\.0\.0\.1$|^localhost$/.test(location.hostname))return;
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
 fetch('/api/reviews?recent=1').then(function(r){return r.json()}).then(function(j){if(!j.items||!j.items.length)return;
- b.querySelector('.hrv-list').innerHTML=j.items.map(function(x){return '<a class="hrv" href="works/'+x.w+'.html">'+(x.i?'<img src="'+x.i+'" alt="" loading="lazy">':'<span class="pimg none"></span>')+
+ b.querySelector('.hrv-list').innerHTML=j.items.map(function(x){return '<a class="hrv" href="works/'+x.w+'">'+(x.i?'<img src="'+x.i+'" alt="" loading="lazy">':'<span class="pimg none"></span>')+
  '<span class="hrv-b"><b>'+esc(x.n)+'</b><span class="rv-st">'+'★★★★★'.slice(0,x.s)+'<i>'+'★★★★★'.slice(x.s)+'</i></span><span class="hrv-t">“'+esc(x.t)+'”</span></span></a>'}).join('');
  b.hidden=false}).catch(function(){})})();
 (function(){var f=document.getElementById('sub');if(!f)return;var m=f.querySelector('.sub-msg');
@@ -86,9 +86,9 @@ function row(x,i,id){
 function list(slug,k){
  var o=H[slug],c=o&&o.k[k];
  if(!c)return '<p class="state">'+esc(o?o.n:'')+' · '+KL[k]+': 자료가 50편 미만이라 따로 모으지 않았습니다. '+
-  '<a href="ott/'+slug+'.html">'+esc(o?o.n:'')+' 전체 보기 →</a></p>';
+  '<a href="ott/'+slug+'">'+esc(o?o.n:'')+' 전체 보기 →</a></p>';
  return '<div class="olist">'+c.i.map(row).join('')+'</div>'+
-  '<p class="note"><a href="ott/'+slug+(k==='all'?'':'-'+k)+'.html">'+esc(o.n)+' '+KL[k]+' '+c.c.toLocaleString()+
+  '<p class="note"><a href="ott/'+slug+(k==='all'?'':'-'+k)+'">'+esc(o.n)+' '+KL[k]+' '+c.c.toLocaleString()+
   '편 전체 보기 →</a></p>'}
 function slide(x,i){var ex=x[5]?' rel="noopener noreferrer" target="_blank"':'';
  return '<a class="slide" href="'+esc(x[4])+'"'+ex+' data-row="a-'+i+'"'+(i?' tabindex="-1"':'')+'>'+
@@ -105,7 +105,7 @@ function board(slug,k){
   '<button type="button" class="hplay" aria-label="자동 넘김 멈춤">❚❚</button><span class="hcount"></span></div></div>':'';
  return '<div class="board" id="alt-board"><div class="hcol">'+hero+(cta?cta.innerHTML:'')+'</div><div class="lists">'+
   '<div class="olist">'+c.i.map(function(x,i){return row(x,i,1)}).join('')+'</div>'+
-  '<p class="note"><a href="ott/'+slug+(k==='all'?'':'-'+k)+'.html">'+esc(o.n)+' '+KL[k]+' '+c.c.toLocaleString()+
+  '<p class="note"><a href="ott/'+slug+(k==='all'?'':'-'+k)+'">'+esc(o.n)+' '+KL[k]+' '+c.c.toLocaleString()+
   '편 전체 보기 →</a></p></div></div>'}
 var altHero=null;
 function floats(){[].forEach.call(document.querySelectorAll('.cta-float[data-svc]'),function(a){a.hidden=a.dataset.svc!==st.ott})}
@@ -128,7 +128,7 @@ function render(){
   if(st.k==='all'){alt.hidden=true;alt.innerHTML='';return}
   need(function(){alt.hidden=false;
    alt.innerHTML=(shown?'':'<p class="state">이번 주 넷플릭스 TOP10 의 '+KL[st.k]+': 0편. 아래는 넷플릭스에서 볼 수 있는 '+KL[st.k]+' 인기작입니다.</p>')+
-    (shown?'<p class="note"><a href="ott/netflix-'+st.k+'.html">넷플릭스 '+KL[st.k]+' 인기작 더 보기 →</a></p>':list('netflix',st.k))});
+    (shown?'<p class="note"><a href="ott/netflix-'+st.k+'">넷플릭스 '+KL[st.k]+' 인기작 더 보기 →</a></p>':list('netflix',st.k))});
   return}
  need(function(){nf.hidden=true;alt.hidden=false;
   hh.textContent=H[st.ott].n+' '+(st.k==='all'?'인기작':KL[st.k]+' 인기작');

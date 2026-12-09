@@ -45,7 +45,7 @@ function pass(w){
 function row(w,n){
  var meta=(w.c==='TV'?'시리즈':'영화')+(w.y?' · '+w.y:'')+((w.g||[]).length?' · '+esc(w.g[0]):'');
  var img=w.i?'<img src="'+esc(w.i)+'" alt="" loading="lazy" width="342" height="513">':'<span class="pimg none"></span>';
- var a=w.u?'<a class="pcard" href="works/'+w.u+'.html">':'<a class="pcard" href="'+esc(w.x)+'" rel="noopener noreferrer" target="_blank">';
+ var a=w.u?'<a class="pcard" href="works/'+w.u+'">':'<a class="pcard" href="'+esc(w.x)+'" rel="noopener noreferrer" target="_blank">';
  return a+img+'<span class="pt">'+esc(w.k||w.e)+'</span><span class="pm">'+meta+
   (w.u?' · <b>최고 '+w.p+'위</b>':'')+'</span></a>'}
 function run(){
