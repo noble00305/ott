@@ -195,6 +195,7 @@ border-radius:99px;background:var(--card)}
 .anchors a:hover{border-color:var(--accent)}
 /* 고정 레이아웃 + 줄바꿈 — 긴 출처 URL·비고가 셀 폭을 밀어내지 못한다 */
 .price-table{table-layout:fixed}
+.adkit{margin:8px 0 6px}.adkit td,.adkit th{vertical-align:top;padding:8px 6px}.adkit small{opacity:.75}.adprod{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;margin:10px 0}.adprod-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.adprod-p{font-weight:800;white-space:nowrap}.adprod-m{font-size:13px;opacity:.75;margin-top:2px}.adprod p{margin:8px 0 0}
 .price-table td,.price-table th{overflow-wrap:anywhere}
 .price-table th:first-child{width:36%}
 .price-table th:nth-child(2){width:24%}
