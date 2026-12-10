@@ -3,3 +3,13 @@ Allow: /
 Sitemap: https://ottchart.com/sitemap.xml
 Sitemap: https://ottchart.com/sitemap-money.xml
 Sitemap: https://ottchart.com/sitemap-en.xml
+Sitemap: https://ottchart.com/sitemap-es.xml
+Sitemap: https://ottchart.com/sitemap-pt.xml
+Sitemap: https://ottchart.com/sitemap-fr.xml
+Sitemap: https://ottchart.com/sitemap-vi.xml
+Sitemap: https://ottchart.com/sitemap-id.xml
+Sitemap: https://ottchart.com/sitemap-th.xml
+Sitemap: https://ottchart.com/sitemap-zh.xml
+Sitemap: https://ottchart.com/sitemap-ja.xml
+Sitemap: https://ottchart.com/sitemap-ar.xml
+Sitemap: https://ottchart.com/sitemap-tr.xml
