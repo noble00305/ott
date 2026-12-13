@@ -522,6 +522,15 @@ box-shadow:0 24px 60px #0009;display:block}
 .wside .work-title h2{font-size:38px;letter-spacing:-.045em}
 .wside .facts{margin:18px 0 0}
 .wposter-a{display:contents}
+/* 12-13 큰 장면 사진 + 묻는 말별 답 */
+.whero{margin:0 0 -110px;height:340px;overflow:hidden;border-radius:0 0 18px 18px;position:relative}
+.whero img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.whero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,var(--bg,#0c182b) 100%)}
+.whead.on{position:relative;z-index:1;margin-top:0}
+.whead.on .work-title{padding-top:118px}
+.wans{margin:16px 0 0}.wans div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.wans dt{color:var(--dim);font-size:14.5px;line-height:1.6}.wans dd{margin:0;font-size:16px;line-height:1.5}.wans dd b{font-weight:700}
+.wans dd span{display:block;color:var(--dim);font-size:15px;line-height:1.6;margin-top:3px}
 .wwatch{margin:18px 0 0}
 .wwatch>b{display:block;font-size:14px;color:var(--dim);margin-bottom:6px}
 .wwatch .chip{font-size:15px;padding:6px 14px}
@@ -618,6 +627,10 @@ color:var(--fg);font-size:18px;cursor:pointer}
  .work-head{gap:14px;align-items:flex-end}.work-poster{width:118px;height:177px}
  .whead{grid-template-columns:128px minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
  .whead>.wposter{height:auto;aspect-ratio:2/3}
+ .whero{height:236px;margin:0 -12px -84px;border-radius:0}
+ .whead.on{margin-top:0;gap:14px;grid-template-columns:118px minmax(0,1fr)}
+ .whead.on .work-title{padding-top:0;padding-bottom:4px}
+ .wside .work-sum{margin:0;font-size:16px;line-height:1.6}.wans{margin:0}
  .story{padding:16px}
  .wside{display:contents}
  .wside>*:not(.work-title){grid-column:1/-1}
@@ -650,6 +663,7 @@ color:var(--fg);font-size:18px;cursor:pointer}
  .fact .v{font-size:28px}
  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
  .facts.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facts.wf4{grid-template-columns:repeat(4,minmax(0,1fr))}.facts.wf4 .fact:nth-child(4){border-left:1px solid var(--line);padding-left:10px;border-top:none}.facts.wf4 .fact .v{font-size:25px}.facts.wf4 .fact .v.long{font-size:17px;padding-top:6px}
  .facts.g4 .fact:nth-child(3){border-left:none;padding-left:2px}
  .facts.g4 .fact:nth-child(4){border-left:1px solid var(--line);padding-left:12px}
  .facts.g4 .fact:nth-child(n+3){border-top:1px solid var(--line)}
