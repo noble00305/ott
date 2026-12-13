@@ -523,6 +523,7 @@ box-shadow:0 24px 60px #0009;display:block}
 .wside .facts{margin:18px 0 0}
 .wposter-a{display:contents}
 /* 12-13 큰 장면 사진 + 묻는 말별 답 */
+.makers{margin:10px 0 0;font-size:15px;color:var(--dim)}.makers b{color:var(--fg);font-weight:600;margin-left:6px}
 .whero{margin:0 0 -110px;height:340px;overflow:hidden;border-radius:0 0 18px 18px;position:relative}
 .whero img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
 .whero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,var(--bg,#0c182b) 100%)}
