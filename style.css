@@ -540,6 +540,9 @@ box-shadow:0 24px 60px #0009;display:block}
 .cta-main{margin:20px 0 0;padding:18px 20px;border-radius:14px;background:var(--one);border-top:3px solid var(--board)}
 .cta-h{display:block;font-size:24px;font-weight:800;letter-spacing:-.035em}.src .fplans{display:block;margin-bottom:8px;line-height:2}.cta-p{display:block;color:var(--board);margin-top:2px}
 .cta-s{margin:4px 0 14px;color:var(--dim);font-size:14.5px}
+.fold summary{cursor:pointer;list-style:none}.fold summary::-webkit-details-marker{display:none}.fold summary h3{display:inline}.fold[open] summary .en{opacity:.6}
+.stay{margin:8px 0 2px;font-size:14px;line-height:1.55}.stay b{color:var(--accent,#ffd54a);margin-right:4px}.stay .via{display:block;font-size:12px;color:var(--dim)}
+.cta-s:has(+.cta-how){margin-bottom:4px}.cta-how{margin:0 0 14px;color:var(--dim);font-size:13px;line-height:1.5}
 .cta-btn{display:inline-block;background:var(--board);color:#10203a;font-weight:800;font-size:17px;padding:13px 26px;
 border-radius:10px;text-decoration:none}
 .cta-btn:hover{filter:brightness(1.07)}
