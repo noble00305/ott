@@ -32,9 +32,9 @@ h1 a.logo{gap:5px}.logo-w{font-size:19px;font-weight:900;letter-spacing:-.06em;l
    폰에서는 부제가 도구 칸 아래 한 줄로 내려간다. 도구 칸에 넣을 것은 header_html(tools=) 로만 넣는다. */
 .htools{order:2;margin-left:auto;display:flex;align-items:center;gap:8px;align-self:center}
 .htools:empty{display:none}
-.hbar>nav{order:3}
+.shead>nav{order:3}
 .lsel{max-width:150px;background:#13213a;color:var(--fg);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:5px 6px;font:inherit;font-size:13px;cursor:pointer}
-@media (max-width:560px){.hbar>.sub{order:2;flex-basis:100%;margin-top:2px}.htools{order:1}.lsel{max-width:130px}}
+@media (max-width:560px){.shead>.sub{order:2;flex-basis:100%;margin-top:2px}.htools{order:1}.lsel{max-width:130px}}
 nav{width:100%;display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px;font-size:14px}
 nav a{text-decoration:none;line-height:1.5;padding:6px 0 8px;color:var(--dim);
 border-bottom:3px solid transparent}
