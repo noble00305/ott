@@ -30,8 +30,9 @@ h1 a.logo{gap:5px}.logo-w{font-size:19px;font-weight:900;letter-spacing:-.06em;l
 .sub{color:var(--dim);font-size:12.5px;margin:0}
 /* 12-14 머리 = 로고 · 부제 · 도구 칸(.htools · 오른쪽 끝) · 메뉴(다음 줄). 자리는 order 로만 정한다(좌표 고정 없음).
    폰에서는 부제가 도구 칸 아래 한 줄로 내려간다. 도구 칸에 넣을 것은 header_html(tools=) 로만 넣는다. */
-.htools{order:2;margin-left:auto;display:flex;align-items:center;gap:8px;align-self:center}
+.htools{order:2;margin-inline-start:auto;display:flex;align-items:center;gap:8px;align-self:center}
 .htools:empty{display:none}
+footer .fpart{color:var(--board);font-weight:700}
 .shead>nav{order:3}
 .lsel{max-width:150px;background:#13213a;color:var(--fg);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:5px 6px;font:inherit;font-size:13px;cursor:pointer}
 @media (max-width:560px){.shead>.sub{order:2;flex-basis:100%;margin-top:2px}.htools{order:1}.lsel{max-width:130px}}
