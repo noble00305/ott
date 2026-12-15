@@ -555,6 +555,11 @@ box-shadow:0 24px 60px #0009;display:block}
 .nextw a{display:block;color:var(--fg);text-decoration:none}.nextw img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:8px;display:block}
 .nextw span{display:block;font-size:13.5px;line-height:1.35;margin-top:6px;overflow-wrap:anywhere}.nextw b{color:var(--accent,#ffd23f);font-weight:700}
 @media(max-width:700px){.nextw ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ggcmp{margin:10px 0 4px;display:grid;gap:6px}.ggcmp>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 12px;border-radius:10px;border:1px solid var(--line)}
+.ggcmp dt{font-size:14.5px;color:var(--dim)}.ggcmp dd{margin:0;font-weight:700;font-size:16px;white-space:nowrap}.ggcmp small{font-weight:500;font-size:11.5px;color:var(--faint);margin-left:4px}
+.ggcmp .on{border-color:var(--board)}.ggcmp .on dd{color:var(--board)}
+.ggv2-rent{margin:6px 0 0;font-size:13.5px;color:var(--dim)}
+.ggv2-off{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--dim)}
 .cta-main{margin:20px 0 0;padding:18px 20px;border-radius:14px;background:var(--one);border-top:3px solid var(--board)}
 .cta-h{display:block;font-size:24px;font-weight:800;letter-spacing:-.035em}.src .fplans{display:block;margin-bottom:8px;line-height:2}.cta-p{display:block;color:var(--board);margin-top:2px}
 .cta-s{margin:4px 0 14px;color:var(--dim);font-size:14.5px}
