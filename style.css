@@ -521,7 +521,7 @@ background:transparent;border:1px solid var(--line);border-radius:8px;cursor:poi
 /* 11-29 작품 쪽 머리: 왼쪽 큰 포스터 · 오른쪽 제목·기록·볼 곳·CTA */
 /* 11-29 대표님 「레이아웃이 딱 떨어졌으면」 — 포스터와 오른쪽 칸 위아래를 맞춘다(포스터가 오른쪽 높이만큼 늘어남 · 버튼은 맨 아래) */
 .whead{display:grid;grid-template-columns:380px minmax(0,1fr);gap:36px;align-items:stretch;margin:24px 0 8px}
-.whead>.wposter{height:100%;min-height:100%;aspect-ratio:auto}
+.whead.nop{grid-template-columns:minmax(0,1fr)!important}.whead>.wposter{height:100%;min-height:100%;aspect-ratio:auto}
 .wside{display:flex;flex-direction:column}
 .wside>.cta-main{margin-top:auto}
 .wside>.cta-main:not(:first-child){margin-top:auto}
