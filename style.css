@@ -636,7 +636,7 @@ color:var(--fg);font-size:18px;cursor:pointer}
  .sit{padding:16px}.sit-v{font-size:28px}
  .ph-big b{font-size:46px}
  .story p{font-size:15.5px}
- .slide{aspect-ratio:4/5}
+ .slide{max-height:none}
  .cap{padding:90px 16px 16px}
  .hn{font-size:96px}
  .cap strong{font-size:25px}
