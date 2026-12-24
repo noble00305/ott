@@ -591,6 +591,7 @@ padding:14px 18px;border-radius:12px;background:var(--one)}
 .cta-float{position:fixed;bottom:18px;right:18px;z-index:20;background:var(--board);color:#10203a;font-weight:800;
 font-size:14px;padding:10px 16px;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px #000a}
 .cta-float span{font-weight:600;margin-right:4px}
+@media(min-width:1520px){.cta-float{right:8px;width:146px;padding:12px 10px;text-align:center;border-radius:16px;line-height:1.35;word-break:keep-all}.cta-float span{display:block;margin:0 0 4px}}
 .cta-ad{display:block;font-size:12px;font-weight:600;line-height:1.3;margin-top:2px}
 .cta-bar .cta-fine{flex-basis:100%;margin:-4px 0 0}
 .pv-one{font-size:18px;font-weight:600;line-height:1.65;letter-spacing:-.015em;margin:28px 0 0;max-width:62ch}
@@ -782,17 +783,17 @@ function calc(){
  else if(cost===null){res='unknown';v=(sl||kt)?'매달 받는 약정 할인을 넣으면 '+(mode==='move'&&M!==null?'이전과 해지 중 싼 쪽을 바로 보여 드립니다.':'지금 해지할 때 내는 금액을 어림해 드립니다.'+(mode==='move'?' 이전설치비는 고객센터 '+CC[isp]+'에서 확인해 비교하세요.':'')):R.dataset.mode==='move'?'지금 해지 금액을 넣으면 이전과 해지 중 싼 쪽을 바로 보여 드립니다.':'지금 해지 금액을 넣으면 지금 옮길지, 약정 끝까지 기다릴지 바로 보여 드립니다.';
   todo.appendChild(li(NAME[isp]+' 고객센터 '+CC[isp]+'에 「지금 해지하면 할인반환금이 얼마인가요」라고 묻습니다','온라인 해지 예약 화면에도 예상 금액이 나옵니다.'));}
  else if(yr&&mode==='move'&&M!==null&&!giftOn&&!num('mc-manual')&&split(yr,yrs,function(u){var q=T-u,p=q<=0?0:kt?ktPenalty(num('mc-disc'),u,yrs):slPenalty(num('mc-disc'),u,yrs);return (fee?Math.min(p,fee*Math.ceil(Math.max(q,0)/30.4)):p)-M})){
-  res='month';$('mc-p').textContent='가입한 달에 따라 다름';v='가입한 달에 따라 이전이 싼지 해지가 싼지 갈립니다. 청구서나 고객센터 '+CC[isp]+'에서 가입한 달을 확인해 위 칸에 넣어 주세요.';
+  res='month';$('mc-p').textContent='가입한 달에 따라 다름';v='가입한 달에 따라 해지 비용이 크게 달라, 이전할지 옮겨 볼지가 갈립니다. 청구서나 고객센터 '+CC[isp]+'에서 가입한 달을 확인해 위 칸에 넣어 주세요.';
   todo.appendChild(li(NAME[isp]+' 고객센터 '+CC[isp]+'에 「가입한 달과 지금 해지하면 내는 돈」을 묻습니다','둘을 넣으면 이전과 해지 중 싼 쪽을 바로 보여 드립니다.'));}
- else if(mode==='move'&&M!==null&&!giftOn){var gap=cost-M;
-  if(gap<=0&&P===cost&&(est||(kt&&P!==null))){res='low';v='인터넷 할인분만 보면 약 '+W(Math.round(cost/1e3)*1e3)+'으로 이전설치비('+W(M)+')보다 적습니다. TV·결합할인·장비·사은품 반환금이 더해지면 달라집니다. '+CC[isp]+'에서 총액을 '+(kt?'듣고 비교하세요.':'듣고 위 칸에 넣어 다시 비교하세요.');
+ else if(mode==='move'&&M!==null&&!giftOn){var gap=cost+36300-M,few=cost<=M;
+  if(few&&P===cost&&(est||(kt&&P!==null))){res='low';v='인터넷 할인분만 보면 해지 비용이 약 '+W(Math.round(cost/1e3)*1e3)+'입니다. 새 설치비 36,300원까지 넣으면 약 '+W(Math.round((cost+36300)/1e3)*1e3)+'이고, 이전하면 '+W(M)+'입니다. TV·결합할인·장비·사은품 반환금이 있으면 옮기는 비용이 더 늘어납니다. '+CC[isp]+'에서 총액을 '+(kt?'듣고 비교하세요.':'듣고 위 칸에 넣어 다시 비교하세요.');
    todo.appendChild(li(NAME[isp]+' 고객센터 '+CC[isp]+'에 「지금 해지하면 할인반환금이 모두 얼마인가요」라고 묻습니다','TV·결합할인·장비·사은품까지 넣은 총액인지 확인합니다.'))}
-  else if(gap<=0){res='new';v='옮기는 비용('+(yr?'약 ':'')+W(cost)+')이 이전설치비('+W(M)+')보다 적습니다. 새 집에서 다른 통신사 신규 가입 조건을 받아 볼 만합니다.'}
-  else{res='move';v='이전이 기본입니다. 다른 통신사로 옮기면 '+(yr?'약 ':'')+W(gap)+' 더 듭니다 — 신규 가입 혜택이 이보다 클 때만 옮기세요.'}
+  else if(few){res='new';v='다른 통신사로 옮기면 해지 비용과 새 설치비를 합쳐 '+(yr?'약 ':'')+W(cost+36300)+', 이전하면 '+W(M)+'입니다. 차이가 크지 않으니 새로 가입할 때 받는 사은품과 월 요금까지 보고 정하세요.'}
+  else{res='move';v='이전이 기본입니다. 다른 통신사로 옮기면 '+(yr?'약 ':'')+W(gap)+' 더 듭니다(새 설치비 포함). 사은품까지 넣은 계산은 아래 표에서 해 보세요.'}
   todo.appendChild(li(res!=='move'?'새 집 주소로 통신 3사 신규 가입 조건을 받습니다':'지금 통신사에 이전설치를 신청합니다 (이사 2~3주 전)',res!=='move'?'쓰던 장비(모뎀·공유기·셋톱박스)는 반납 일정까지 확인합니다.':'모뎀·공유기·셋톱박스와 전원선은 직접 챙겨 갑니다.'));
   if(Rv!==null&&P!==null&&Rv<P)todo.appendChild(li('지금 해지 대신 약정 끝날 때까지 기존 회선을 두면 '+W(P-Rv)+' 덜 듭니다','만료일에 해지하고 장비를 반납합니다.'));}
  else{res=giftOn?'move':'compare';
-  v=mode==='move'?('지금 옮기면 '+(yr?'약 ':'최소 ')+W(cost)+'이 듭니다.'+(giftOn?' 사은품 1년 조건 때문에 이전설치가 대개 유리합니다.':'')):('지금 해지하면 '+W(cost)+'이 듭니다. 약정 끝(약 '+mo+'개월 뒤)까지 기다리면 이 비용 없이 비교할 수 있습니다.');
+  v=mode==='move'?('지금 해지하면 '+(yr?'약 ':'최소 ')+W(cost)+'이 듭니다.'+(giftOn?' 사은품 1년 조건 때문에 이전설치가 대개 유리합니다.':'')):('지금 해지하면 '+W(cost)+'이 듭니다. 약정 끝(약 '+mo+'개월 뒤)까지 기다리면 이 비용 없이 비교할 수 있습니다.');
   todo.appendChild(li('약정 만료일을 고객센터 '+CC[isp]+'에서 확인해 둡니다','만료 두세 달 전부터 재약정·신규 조건을 받아 볼 수 있습니다.'));}
  if(mode==='move'&&res==='move'&&R.dataset.mvq){var q=li('이사 날짜가 정해졌다면 포장이사 견적도 같이 받아 둡니다','인터넷 이전 날짜는 이사 날짜에 맞춰 잡습니다. 가정집 포장이사 기준 · 원룸·용달은 받지 않는 곳입니다.');var a=document.createElement('a');a.href=R.dataset.mvq;a.rel='sponsored nofollow noopener';a.textContent='포장이사 견적 비교 받기 (위매치다이사) →';a.setAttribute('data-goatcounter-click','mvq-calc-'+R.dataset.slug);a.setAttribute('data-goatcounter-title','계산 결과(이전) → 이사 견적');a.addEventListener('click',function(){ev('mvq-calc-'+R.dataset.slug,'계산 결과(이전) → 이사 견적')});q.appendChild(a);todo.appendChild(q)}
  if(est&&res!=='low'&&res!=='month')v+=' 인터넷 할인분만 어림한 값이라 TV·결합할인·장비·사은품 반환금이 더 붙을 수 있습니다. 정하기 전에 '+CC[isp]+'에서 총액을 확인하세요.';
@@ -800,12 +801,14 @@ function calc(){
  $('mc-v').textContent=v;$('mc-out').hidden=false;
  // 11-28 상담 연결(본사-32 · X14 판정 계속): 결과마다 버튼 문구를 그 결과의 다음 행동에 맞춘다. 결과 16 중 expired 9.
  var CT={expired:['약정이 끝난 것이 맞다면, 재약정 금액과 나란히 놓을 신규 가입 조건을 받아 보세요.','통신 3사 신규 가입 조건 받아 보기 →'],
-  'new':['옮기는 쪽이 싸게 나왔습니다. 새 집 주소로 신규 가입 조건을 받아 위 금액과 비교해 보세요.','새 집 주소로 통신 3사 신규 가입 조건 받아 보기 →'],
+  'new':['해지 비용이 적게 나왔습니다. 새 집 주소로 신규 가입 조건을 받아 위 금액과 비교해 보세요.','새 집 주소로 통신 3사 신규 가입 조건 받아 보기 →'],
   low:['총액을 확인한 뒤 새 집 주소의 신규 가입 조건과 비교해 보세요.','새 집 주소로 통신 3사 신규 가입 조건 받아 보기 →'],
   compare:['약정 만료 두세 달 전부터 신규 가입 조건을 받아 볼 수 있습니다.','만료 전에 통신 3사 신규 가입 조건 미리 받아 보기 →'],
   move:(typeof gap==='number'&&gap>0)?['이전이 '+(yr?'약 ':'')+W(gap)+' 싸게 나왔습니다. 신규 가입 혜택이 이 차액보다 큰지만 확인해 보세요.','신규 혜택이 차액보다 큰지 확인하기 →']:['','신규 혜택이 위약금보다 큰지 확인하기 →'],unknown:['','통신 3사 신규 가입 조건 받아 보기 →']};
  if(last)CT.expired=['만료일을 확인한 뒤, 재약정 금액과 나란히 놓을 신규 가입 조건을 받아 보세요.','통신 3사 신규 가입 조건 받아 보기 →'];
  var ct=CT[res]||CT.unknown,cl=$('mc-cta-lead');cl.textContent=ct[0];cl.hidden=!ct[0];$('mc-cta').textContent=ct[1];
+ if(mode==='move'){cl.hidden=true;$('mc-cta').textContent='다른 통신사 신규 가입 상담 신청하기 →';
+  swBox({isp:isp,done:rem<=0,near:rem>0&&mo<=3,bundle:bundle,noMove:M===null,cost:res==='month'?null:rem<=0?(last?null:0):cost,text:$('mc-p').textContent,fee:fee,exact:!yr&&!est&&rem>0&&P!==null,wait:P!==null&&cost!==null&&cost<P,moveFee:M||0,sub:num('mc-manual')&&rem>0&&!kt?'고객센터에서 들은 금액':G?'인터넷 할인분과 받은 사은품':'',ask:res==='month'||last?'고객센터 '+CC[isp]+'에서 가입한 달과 금액을 확인하세요.':'고객센터 '+CC[isp]+'에서 들은 금액이나 월 약정 할인을 위 칸에 넣어 주세요.'})}
  if(!sent[res]){sent[res]=1;ev('calc-move-result-'+res,'이사·약정 계산 결과 '+res+' ('+R.dataset.slug+')')}
 }
 function per(){var p=$('mc-per');if(!p)return;var o1=num('mc-o1'),o3=num('mc-o3');
@@ -815,7 +818,7 @@ function touch(){if(!used){used=1;ev('calc-move-use','이사·약정 계산 칸 
 A('.chips button').forEach(function(b){b.addEventListener('click',function(){
  A('.chips[data-q="'+b.parentNode.dataset.q+'"] button').forEach(function(x){x.setAttribute('aria-pressed','false')});
  b.setAttribute('aria-pressed','true');if(b.parentNode.dataset.q==='yr'){$('mc-join').value='';if(!sent.yr){sent.yr=1;ev('calc-move-year','가입한 지 기간으로 계산 ('+R.dataset.slug+')')}}touch();calc()})});
-A('input').forEach(function(x){x.addEventListener('input',function(){if(x.id==='mc-disc')x.dataset.touched=1;if(x.id==='mc-join')A('.chips[data-q="yr"] button').forEach(function(y){y.setAttribute('aria-pressed','false')});touch();calc();per()})});
+A('input').forEach(function(x){x.addEventListener('input',function(){if(x.id==='sw-gift'&&!sent.sw){sent.sw=1;ev('switch-gift-'+R.dataset.slug,'갈아타기 칸에 사은품 넣음')}if(x.id==='mc-disc')x.dataset.touched=1;if(x.id==='mc-join')A('.chips[data-q="yr"] button').forEach(function(y){y.setAttribute('aria-pressed','false')});touch();calc();per()})});
 window.__mcKT=ktPenalty;
 calc();
 })();
