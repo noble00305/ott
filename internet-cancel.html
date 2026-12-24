@@ -761,7 +761,7 @@ if(location.hash==='#cal')ev('cancel-cal-return','달력 알림에서 돌아옴'
 // 12-24 남은 개월을 모르는 손님: 가입한 달이면 그 달로, 기간만 알면 가운데 달로 어림하고 가장 적은 값~가장 많은 값을 같이 말한다
 function used(){var m=/^(20\d{2})[-.\/ ]?(0[1-9]|1[0-2])$/.exec($('cc-join').value.trim()),t=new Date();return m?(t.getFullYear()-m[1])*12+t.getMonth()+1-m[2]:null}
 function span(isp,yrs,y,disc){var a=[],u;for(u=12*y;u<=12*y+12;u++)a.push(cancelFee(isp,yrs,12*yrs-u,disc));return [Math.min.apply(0,a),Math.max.apply(0,a)]}
-function R2(s){var a=W(s[0]),b=W(s[1]);if(s[0]<500)return '많으면 '+b;return a===b?a:a.replace('원','')+'~'+b.slice(2)}
+function R2(s){var a=W(s[0]),b=W(s[1]);if(s[0]<500)return '많게는 '+b;return a===b?a:a.replace('원','')+'~'+b.slice(2)}
 function calc(){
  var isp=pick('isp'),yrs=+pick('term'),j=used(),yr=pick('yr'),re=pick('kind')==='re',raw,rem;
  if(yrs&&j!==null)$('cc-rem').value=j<0?'':Math.max(0,12*yrs-j);
