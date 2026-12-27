@@ -743,6 +743,7 @@ fetch('works.json').then(function(r){
  .then(function(d){D=d;state='ready';run()})
  .catch(function(){state='failed';say(FAIL,'error')});
 function has(a,x){return !!a&&a.indexOf(x)>=0}
+function nz(s){return String(s||'').toLowerCase().replace(/[\s+:·.,!?'’\-]/g,'')}
 function pass(w){
  if(F.c.value&&w.c!==F.c.value)return false;
  if(F.g.value&&!has(w.g,F.g.value))return false;
@@ -758,14 +759,14 @@ function row(w,n){
 function run(){
  var on=F.c.value||F.g.value||F.v.value||F.r.value;clr.hidden=!on;
  if(state==='failed'){say(FAIL,'error');return}
- var v=i.value.trim().toLowerCase();
+ var v=nz(i.value);
  if(state==='loading'){say(v?'검색 중입니다 — 작품 자료를 불러오는 중입니다.'
   :'검색 자료를 불러오는 중입니다.');return}
  if(!v&&!on){h.innerHTML=D.slice(0,36).map(row).join('');cnt.textContent='최근 한국 TOP10 작품';return}
  var r=[];
  for(var k=0;k<D.length;k++){
   var w=D[k];
-  if(v&&!((w.k&&w.k.toLowerCase().indexOf(v)>=0)||w.e.toLowerCase().indexOf(v)>=0))continue;
+  if(v&&![w.k,w.e].concat(w.a||[]).some(function(s){return nz(s).indexOf(v)>=0}))continue;
   if(pass(w))r.push(w)}
  if(!r.length){say((v?'「'+esc(i.value.trim())+'」와 ':'')+'일치하는 작품이 없습니다.'+(on?' 조건을 줄여 보세요.':''));return}
  h.innerHTML=r.slice(0,60).map(row).join('');
