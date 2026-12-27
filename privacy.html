@@ -29,11 +29,11 @@ outline-offset:2px;border-radius:4px}
 header{border-bottom:1px solid var(--line);margin-bottom:8px;background:#0a1526}
 header .wrap{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;
 padding-top:10px;padding-bottom:0}
-h1{font-size:20px;line-height:1.35;margin:0;letter-spacing:-.03em;font-weight:800}
-h1 a{color:inherit;text-decoration:none}
-h1 a.logo{display:inline-flex;align-items:center;gap:8px}
+h1:where(:not(.ptitle)),.brand{font-size:20px;line-height:1.35;margin:0;letter-spacing:-.03em;font-weight:800}
+h1:where(:not(.ptitle)) a,.brand a{color:inherit;text-decoration:none}
+h1:where(:not(.ptitle)) a.logo,.brand a.logo{display:inline-flex;align-items:center;gap:8px}
 .logo-mk{flex:none;display:block}
-h1 a.logo{gap:5px}.logo-w{font-size:19px;font-weight:900;letter-spacing:-.06em;line-height:1;background:#ffd23f;color:#0a1526;padding:4px 6px 3px;border-radius:6px}
+h1:where(:not(.ptitle)) a.logo,.brand a.logo{gap:5px}.logo-w{font-size:19px;font-weight:900;letter-spacing:-.06em;line-height:1;background:#ffd23f;color:#0a1526;padding:4px 6px 3px;border-radius:6px}
 .sub{color:var(--dim);font-size:12.5px;margin:0}
 /* 12-14 머리 = 로고 · 부제 · 도구 칸(.htools · 오른쪽 끝) · 메뉴(다음 줄). 자리는 order 로만 정한다(좌표 고정 없음).
    폰에서는 부제가 도구 칸 아래 한 줄로 내려간다. 도구 칸에 넣을 것은 header_html(tools=) 로만 넣는다. */
@@ -49,8 +49,8 @@ border-bottom:3px solid transparent}
 nav a:hover{color:var(--fg)}
 nav a[aria-current=page]{color:var(--fg);border-bottom-color:var(--board);font-weight:700}
 nav .nav-price{color:var(--fg);font-weight:650}
-h2{font-size:17px;margin:20px 0 10px;letter-spacing:-.01em}
-h2 .n{color:var(--dim);font-weight:400;font-size:12.5px;margin-left:8px}
+h2,:where(h1.ptitle){font-size:17px;margin:20px 0 10px;letter-spacing:-.01em}
+h2 .n,:where(h1.ptitle) .n{color:var(--dim);font-weight:400;font-size:12.5px;margin-left:8px}
 h3{font-size:17px;margin:28px 0 8px;color:var(--fg);font-weight:800;letter-spacing:-.02em}
 h3 .en{font-size:13px;letter-spacing:0;font-weight:400}
 /* ── 표·카드·공통 조각 ── 작은 글자는 전부 12px 이상으로 둔다 ── */
@@ -361,8 +361,8 @@ flex-shrink:0;background:var(--line);box-shadow:0 12px 32px #0009}
 .watch-lead{margin:14px 0 0;font-size:16px;line-height:1.55;font-weight:600}
 .watch-lead b{color:var(--board)}
 .watch-lead small{display:block;margin-top:3px;color:var(--dim);font-size:12px}
-.work-title h2{margin:0;overflow-wrap:anywhere;font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
-.work-title h2 .n{display:block;margin:4px 0 0;letter-spacing:0;font-size:14px;font-weight:400}
+.work-title h2,.work-title .ptitle{margin:0;overflow-wrap:anywhere;font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.work-title h2 .n,.work-title .ptitle .n{display:block;margin:4px 0 0;letter-spacing:0;font-size:14px;font-weight:400}
 .work-title .n{overflow-wrap:anywhere}
 .tmdb-logo{display:block;margin:16px 0;width:100px;height:auto}
 .detail td,.detail th{overflow-wrap:anywhere}
@@ -536,7 +536,7 @@ background:transparent;border:1px solid var(--line);border-radius:8px;cursor:poi
 .wposter{width:100%;aspect-ratio:2/3;height:auto;object-fit:cover;border-radius:14px;background:var(--card);
 box-shadow:0 24px 60px #0009;display:block}
 .wside{min-width:0}
-.wside .work-title h2{font-size:38px;letter-spacing:-.045em}
+.wside .work-title h2,.wside .work-title .ptitle{font-size:38px;letter-spacing:-.045em}
 .wside .facts{margin:18px 0 0}
 .wposter-a{display:contents}
 /* 12-13 큰 장면 사진 + 묻는 말별 답 */
@@ -546,6 +546,7 @@ box-shadow:0 24px 60px #0009;display:block}
 .whero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,var(--bg,#0c182b) 100%)}
 .whead.on{position:relative;z-index:1;margin-top:0}
 .whead.on .work-title{padding-top:118px}
+.wsched{font-size:15px;line-height:1.6;margin:0;color:var(--fg)}.wsched a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .wtop{font-size:17px;line-height:1.6;font-weight:600;margin:14px 0 0;color:var(--fg)}
 .wppl{grid-column:1/-1;margin:4px 0 0}.wppl .cast-list{grid-template-columns:1fr}.wppl .cast-list li{font-size:16px;line-height:1.6;padding:9px 0}.wppl .cast-list li span{color:var(--dim)}.wppl-lead{font-size:16px;line-height:1.65;margin:2px 0 8px}
 .wans{margin:16px 0 0}.wans div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}
@@ -634,8 +635,8 @@ color:var(--fg);font-size:18px;cursor:pointer}
 @media (max-width:560px){
  .wrap{padding-left:12px;padding-right:12px}
  header .wrap{padding-top:5px;padding-bottom:5px}
- h1{font-size:17px}.sub{font-size:12px}
- h2{font-size:16px;margin:16px 0 8px}
+ h1:where(:not(.ptitle)),.brand{font-size:17px}.sub{font-size:12px}
+ h2,:where(h1.ptitle){font-size:16px;margin:16px 0 8px}
  .home-title{font-size:22px}
  .row{grid-template-columns:30px 40px 40px minmax(0,1fr) 46px;gap:8px;padding:6px 0;min-height:70px}
  .row .r{font-size:28px}
@@ -664,10 +665,10 @@ color:var(--fg);font-size:18px;cursor:pointer}
  .story{padding:16px}
  .wside{display:contents}
  .wside>*:not(.work-title){grid-column:1/-1}
- .whead.ppl .wside>*:not(.work-title){order:3}.whead.ppl .wside>.wtop,.whead.ppl .wside>.qajump{order:1}.whead.ppl>.wppl{order:2}
+ .whead.ppl .wside>*:not(.work-title){order:3}.whead.ppl .wside>.wtop,.whead.ppl .wside>.wsched,.whead.ppl .wside>.qajump{order:1}.whead.ppl>.wppl{order:2}
  .whead.ppl .wside>.wtop{margin:2px 0 0}.whead.ppl .wside>.qajump{margin:0}
  .wside .work-title{align-self:end}
- .wside .work-title h2{font-size:26px}
+ .wside .work-title h2,.wside .work-title .ptitle{font-size:26px}
  .wside .facts{margin:4px 0 0;grid-template-columns:repeat(4,minmax(0,1fr))}
  .wside .fact:nth-child(4){border-left:1px solid var(--line);padding-left:12px}
  .wside .fact:nth-child(n+4){border-top:none}
@@ -724,9 +725,10 @@ color:var(--fg);font-size:18px;cursor:pointer}
 <meta property="og:url" content="https://ottchart.com/privacy">
 <meta property="og:locale" content="ko_KR">
 <meta name="google-adsense-account" content="ca-pub-4525542535353682">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://ottchart.com/privacy", "url": "https://ottchart.com/privacy", "dateModified": "2026-12-27"}</script>
 </head><body class="detail">
-<header><div class="wrap shead"><h1><a class="logo" href="https://ottchart.com/" aria-label="OTT차트"><svg class="logo-mk" viewBox="0 0 88 34" width="78" height="30" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#ffd23f"/><path d="M12 10.5Q12 8.6 13.7 9.5L25 15.6Q26.6 17 25 18.4L13.7 24.5Q12 25.4 12 23.5z" fill="#0a1526"/><path d="M38 3h24v7h-8.5v21h-7V10H38zM64 3h24v7h-8.5v21h-7V10H64z" fill="#fff"/></svg><span class="logo-w">차트</span></a></h1><p class="sub">285주 기록 · 누적 94개국</p><div class="htools"></div><!--/htools--><nav><a href="https://ottchart.com/">이번 주</a><a href="https://ottchart.com/ott">OTT별</a><a href="https://ottchart.com/search">작품 찾기</a><a href="https://ottchart.com/records">기록</a><a href="https://ottchart.com/global">세계</a><a href="https://ottchart.com/prices" class="nav-price">요금·할인</a></nav></div></header>
-<div class="wrap"><h2>개인정보처리방침</h2><p class="aff-note">이 페이지의 겜스고 링크는 제휴 링크이며, 구매하시면 수수료를 받습니다.</p><p class="note">시행일 2026년 12월 16일</p><p>OTT차트는 회원 가입이 없고, 이름·전화번호 같은 개인정보를 직접 받지 않습니다. 사이트를 쓰는 동안 아래 정보만 다룹니다.</p><h3>1. 방문 집계</h3><p>어느 쪽이 몇 번 열렸고 어떤 버튼이 눌렸는지를 <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>로 셉니다. GoatCounter는 쿠키를 쓰지 않고, 개인을 알아볼 수 있는 정보를 저장하지 않습니다(브라우저 종류·화면 크기·나라·들어온 주소 정도).</p><h3>2. 브라우저에 두는 값</h3><p>고른 언어(<code>ottc_lang</code>)는 브라우저 저장소에, 이번 방문에서 본 쪽의 종류와 들어온 검색 서비스 이름은 탭 저장소에 잠시 둡니다. 탭 저장소 값은 탭을 닫으면 사라지고, 어느 값도 서버로 보내 개인과 연결하지 않습니다.</p><h3>3. 소식지 구독</h3><p>「OTT차트 주간」 구독을 신청하면 메일 주소는 발송 서비스 스티비(Stibee)가 받아 보관합니다. 구독 해지는 소식지 아래 링크로 언제든 할 수 있고, 해지하면 발송 대상에서 빠집니다.</p><h3>4. 제휴 링크와 다른 사이트</h3><p>제휴 버튼(겜스고·아정당)이나 넷플릭스 등 외부 링크를 누르면 그 사이트로 이동하며, 그곳의 개인정보 처리는 각 사이트 방침을 따릅니다. 제휴 링크에는 이 사이트에서 왔다는 표시가 붙습니다.</p><h3>5. 광고</h3><p>이 사이트에 Google 애드센스 광고가 붙으면, Google을 포함한 제3자 광고 사업자가 쿠키를 써서 이 사이트와 다른 사이트 방문 기록에 따라 광고를 보여 줄 수 있습니다. 맞춤 광고는 <a href="https://adssettings.google.com">Google 광고 설정</a>에서 끌 수 있고, Google이 광고 쿠키를 쓰는 방식은 <a href="https://policies.google.com/technologies/ads">Google 광고 정책</a>에서 볼 수 있습니다. 다른 광고 사업자의 맞춤 광고는 <a href="https://www.aboutads.info">www.aboutads.info</a>에서 끌 수 있습니다.</p><h3>6. 문의</h3><p>개인정보 관련 문의: <a href="mailto:noble00305@gmail.com">noble00305@gmail.com</a> (OTT차트 운영팀). 방침이 바뀌면 이 쪽에 시행일과 함께 알립니다.</p><footer class="src"><span class="fplans"><a href="https://ottchart.com/netflix-plans">넷플릭스 요금제</a> · <a href="https://ottchart.com/youtube-premium-plans">유튜브 프리미엄·라이트 차이</a> · <a href="https://ottchart.com/disney-plus-plans">디즈니플러스 요금제</a> · <a href="https://ottchart.com/tving-plans">티빙 요금제</a></span><a href="https://ottchart.com/credits">출처·집계 기준</a> · <a href="https://www.netflix.com/tudum/top10">Netflix TOP 10</a> · <a href="https://www.themoviedb.org">TMDB</a> · <a class="fpart" href="https://ottchart.com/partners" data-goatcounter-click="collab-partners" data-goatcounter-title="제휴·광고 문의 쪽">제휴·광고 문의</a><span class="ftrust"><a href="https://ottchart.com/about">소개</a> · <a href="https://ottchart.com/contact">연락처</a> · <a href="https://ottchart.com/privacy">개인정보처리방침</a> · <a href="https://ottchart.com/terms">이용약관</a></span><span class="generated">생성 2026-12-27</span></footer></div>
+<header><div class="wrap shead"><p class="brand"><a class="logo" href="https://ottchart.com/" aria-label="OTT차트"><svg class="logo-mk" viewBox="0 0 88 34" width="78" height="30" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#ffd23f"/><path d="M12 10.5Q12 8.6 13.7 9.5L25 15.6Q26.6 17 25 18.4L13.7 24.5Q12 25.4 12 23.5z" fill="#0a1526"/><path d="M38 3h24v7h-8.5v21h-7V10H38zM64 3h24v7h-8.5v21h-7V10H64z" fill="#fff"/></svg><span class="logo-w">차트</span></a></p><p class="sub">285주 기록 · 누적 94개국</p><div class="htools"></div><!--/htools--><nav><a href="https://ottchart.com/">이번 주</a><a href="https://ottchart.com/ott">OTT별</a><a href="https://ottchart.com/search">작품 찾기</a><a href="https://ottchart.com/records">기록</a><a href="https://ottchart.com/global">세계</a><a href="https://ottchart.com/prices" class="nav-price">요금·할인</a></nav></div></header>
+<div class="wrap"><h1 class="ptitle">개인정보처리방침</h1><p class="aff-note">이 페이지의 겜스고 링크는 제휴 링크이며, 구매하시면 수수료를 받습니다.</p><p class="note">시행일 2026년 12월 27일</p><p>OTT차트는 회원 가입이 없고, 이름·전화번호 같은 개인정보를 직접 받지 않습니다. 사이트를 쓰는 동안 아래 정보만 다룹니다.</p><h3>1. 방문 집계</h3><p>어느 쪽이 몇 번 열렸고 어떤 버튼이 눌렸는지를 <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>로 셉니다. GoatCounter는 쿠키를 쓰지 않고, 개인을 알아볼 수 있는 정보를 저장하지 않습니다(브라우저 종류·화면 크기·나라·들어온 주소 정도).</p><p>쪽이 열린 횟수와 열리는 속도는 Cloudflare 웹 분석으로도 셉니다. 연 쪽, 들어온 쪽, 브라우저와 기기 종류, 나라가 전달되고, 쿠키나 브라우저 저장소는 쓰지 않습니다. 이 사이트는 Cloudflare 를 거쳐 전달되며, 쪽을 보내고 공격을 막는 데 IP 주소와 요청 시각, 브라우저 정보가 쓰입니다.</p><h3>2. 브라우저에 두는 값</h3><p>고른 언어(<code>ottc_lang</code>)는 브라우저 저장소에, 이번 방문에서 본 쪽의 종류와 들어온 검색 서비스 이름은 탭 저장소에 잠시 둡니다. 탭 저장소 값은 탭을 닫으면 사라지고, 어느 값도 서버로 보내 개인과 연결하지 않습니다.</p><h3>3. 소식지 구독</h3><p>「OTT차트 주간」 구독을 신청하면 메일 주소는 발송 서비스 스티비(Stibee)가 받아 보관합니다. 구독 해지는 소식지 아래 링크로 언제든 할 수 있고, 해지하면 발송 대상에서 빠집니다.</p><h3>4. 제휴 링크와 다른 사이트</h3><p>제휴 버튼(겜스고·아정당)이나 넷플릭스 등 외부 링크를 누르면 그 사이트로 이동하며, 그곳의 개인정보 처리는 각 사이트 방침을 따릅니다. 제휴 링크에는 이 사이트에서 왔다는 표시가 붙습니다.</p><h3>5. 광고</h3><p>이 사이트에 Google 애드센스 광고가 붙으면, Google을 포함한 제3자 광고 사업자가 쿠키를 써서 이 사이트와 다른 사이트 방문 기록에 따라 광고를 보여 줄 수 있습니다. 맞춤 광고는 <a href="https://adssettings.google.com">Google 광고 설정</a>에서 끌 수 있고, Google이 광고 쿠키를 쓰는 방식은 <a href="https://policies.google.com/technologies/ads">Google 광고 정책</a>에서 볼 수 있습니다. 다른 광고 사업자의 맞춤 광고는 <a href="https://www.aboutads.info">www.aboutads.info</a>에서 끌 수 있습니다.</p><h3>6. 문의</h3><p>개인정보 관련 문의: <a href="mailto:noble00305@gmail.com">noble00305@gmail.com</a> (OTT차트 운영팀). 방침이 바뀌면 이 쪽에 시행일과 함께 알립니다.</p><footer class="src"><span class="fplans"><a href="https://ottchart.com/netflix-plans">넷플릭스 요금제</a> · <a href="https://ottchart.com/youtube-premium-plans">유튜브 프리미엄·라이트 차이</a> · <a href="https://ottchart.com/disney-plus-plans">디즈니플러스 요금제</a> · <a href="https://ottchart.com/tving-plans">티빙 요금제</a></span><a href="https://ottchart.com/credits">출처·집계 기준</a> · <a href="https://www.netflix.com/tudum/top10">Netflix TOP 10</a> · <a href="https://www.themoviedb.org">TMDB</a> · <a class="fpart" href="https://ottchart.com/partners" data-goatcounter-click="collab-partners" data-goatcounter-title="제휴·광고 문의 쪽">제휴·광고 문의</a><span class="ftrust"><a href="https://ottchart.com/about">소개</a> · <a href="https://ottchart.com/contact">연락처</a> · <a href="https://ottchart.com/privacy">개인정보처리방침</a> · <a href="https://ottchart.com/terms">이용약관</a></span><span class="generated">생성 2026-12-27</span></footer></div>
 <a class="cta-float" href="https://www.gamsgo.com/details/netflix/partner/f7wQx" rel="sponsored nofollow noopener" data-goatcounter-click="gamsgo-page-netflix-float" data-goatcounter-title="작품 쪽 float → 겜스고 넷플릭스 상품"><span>넷플릭스 월 5,775원부터</span> 겜스고에서 보기</a><script>(function(){var f=document.querySelectorAll('.cta-float');if(!f.length||!window.IntersectionObserver)return;var on=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(x){x.isIntersecting?on.add(x.target):on.delete(x.target)});[].forEach.call(f,function(a){a.classList.toggle('away',on.size>0)})});[].forEach.call(document.querySelectorAll('.cta-main,.cta-bar,.partner-hero'),function(b){io.observe(b)})})()</script><script>(function(){var m=/[?&]_r=([a-z0-9.-]+)(?=&|$)/.exec(location.search);if(!m)return;window.goatcounter=window.goatcounter||{};goatcounter.referrer="https://"+m[1]+"/";try{var q=location.search.replace(/([?&])_r=[^&]*(&|$)/,function(x,a,b){return b?a:""});history.replaceState(null,"",location.pathname+q+location.hash)}catch(e){}})()</script>
 <script data-goatcounter="https://noble003.goatcounter.com/count" data-goatcounter-settings="{&quot;path&quot;: &quot;/privacy.html&quot;}" async src="//gc.zgo.at/count.js"></script>
 <script>(function(){var P=location.pathname;if(/github\.io$/.test(location.host))P=P.replace(/^\/ott(?=\/|$)/,'')||'/';P=P.replace(/\.html$/,'');var K=/\/works\//.test(P)?'work':/internet|oneroom/.test(P)?'guide':/\/save$/.test(P)?'calc':/prices|plans/.test(P)?'prices':/^\/(index)?$/.test(P)?'home':/^\/ott(\/|$)/.test(P)?'list':/^\/(search|choose)$/.test(P)?'find':/^\/(records|weeks|global)$/.test(P)||/^\/w\//.test(P)?'rank':/recommend$/.test(P)?'reco':'other';function C(n,t){var k=0;(function w(){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:n,title:t,event:true})}else if(k++<20){setTimeout(w,500)}})()}var T=[],H='';try{var S=sessionStorage,r=document.referrer,h=r?new URL(r).host:'',own=h==location.host;H=S.getItem('oc_src');if(!H){H=window.goatcounter&&goatcounter.referrer?new URL(goatcounter.referrer).host:own?'own':h;H=/google/.test(H)?'google':/naver/.test(H)?'naver':/bing/.test(H)?'bing':/daum|kakao/.test(H)?'daum':H=='own'?'own':H?'site':'direct';S.setItem('oc_src',H)}T=(S.getItem('oc_trail')||'').split('.').filter(Boolean);var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!(nav&&(nav.type=='reload'||nav.type=='back_forward'))){if(own&&T.length)C('path-'+T[T.length-1]+'-'+K,'이어 본 쪽');T.push(K);T=T.slice(-6);S.setItem('oc_trail',T.join('.'))}}catch(e){}document.addEventListener('click',function(ev){var a=ev.target.closest('a,button,summary,[role=button],label,input,select,textarea');if(!a){var d=ev.target.closest('img,h1,h2,h3,td,.po,.chip,.card,.sit');if(d&&!(window.getSelection&&String(getSelection()))){var c=(typeof d.className=='string'&&d.className.split(' ')[0]||'').replace(/[^a-z0-9]/gi,'').toLowerCase();C('dead-'+K+'-'+d.tagName.toLowerCase()+(c?'-'+c:''),'눌러도 반응 없는 자리')}return}if(/^(LABEL|INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return;var b=a.closest('[data-goatcounter-click]');if(b){var m=/^(ajd|mvq|gamsgo)-/.exec(b.getAttribute('data-goatcounter-click'))||(a.href&&/gamsgo\.com/.test(a.href)&&['','gamsgo']);if(m)C('aff-'+m[1]+'-'+(H||'direct')+'-'+(T[0]||K)+'-'+K,'제휴까지: '+(T.join('>')||K));return}var x=(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,30),g;if(a.tagName=='A'&&a.href){var u=new URL(a.href,location.href);g=u.host!=location.host?u.host:((u.pathname.split('/').pop().replace('.html','')||'home')+(u.hash||''))}else{g=a.tagName.toLowerCase()+':'+x}C('clk-'+K+'-'+g.slice(0,60),x)},true);var D={};addEventListener('scroll',function(){var h=document.documentElement,r=(scrollY+innerHeight)/h.scrollHeight*100;[50,90].forEach(function(n){if(r>=n&&!D[n]){D[n]=1;C('depth-'+K+'-'+n,'스크롤 '+n+'%')}})},{passive:true});})();</script>

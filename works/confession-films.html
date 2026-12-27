@@ -30,11 +30,11 @@ outline-offset:2px;border-radius:4px}
 header{border-bottom:1px solid var(--line);margin-bottom:8px;background:#0a1526}
 header .wrap{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;
 padding-top:10px;padding-bottom:0}
-h1{font-size:20px;line-height:1.35;margin:0;letter-spacing:-.03em;font-weight:800}
-h1 a{color:inherit;text-decoration:none}
-h1 a.logo{display:inline-flex;align-items:center;gap:8px}
+h1:where(:not(.ptitle)),.brand{font-size:20px;line-height:1.35;margin:0;letter-spacing:-.03em;font-weight:800}
+h1:where(:not(.ptitle)) a,.brand a{color:inherit;text-decoration:none}
+h1:where(:not(.ptitle)) a.logo,.brand a.logo{display:inline-flex;align-items:center;gap:8px}
 .logo-mk{flex:none;display:block}
-h1 a.logo{gap:5px}.logo-w{font-size:19px;font-weight:900;letter-spacing:-.06em;line-height:1;background:#ffd23f;color:#0a1526;padding:4px 6px 3px;border-radius:6px}
+h1:where(:not(.ptitle)) a.logo,.brand a.logo{gap:5px}.logo-w{font-size:19px;font-weight:900;letter-spacing:-.06em;line-height:1;background:#ffd23f;color:#0a1526;padding:4px 6px 3px;border-radius:6px}
 .sub{color:var(--dim);font-size:12.5px;margin:0}
 /* 12-14 머리 = 로고 · 부제 · 도구 칸(.htools · 오른쪽 끝) · 메뉴(다음 줄). 자리는 order 로만 정한다(좌표 고정 없음).
    폰에서는 부제가 도구 칸 아래 한 줄로 내려간다. 도구 칸에 넣을 것은 header_html(tools=) 로만 넣는다. */
@@ -50,8 +50,8 @@ border-bottom:3px solid transparent}
 nav a:hover{color:var(--fg)}
 nav a[aria-current=page]{color:var(--fg);border-bottom-color:var(--board);font-weight:700}
 nav .nav-price{color:var(--fg);font-weight:650}
-h2{font-size:17px;margin:20px 0 10px;letter-spacing:-.01em}
-h2 .n{color:var(--dim);font-weight:400;font-size:12.5px;margin-left:8px}
+h2,:where(h1.ptitle){font-size:17px;margin:20px 0 10px;letter-spacing:-.01em}
+h2 .n,:where(h1.ptitle) .n{color:var(--dim);font-weight:400;font-size:12.5px;margin-left:8px}
 h3{font-size:17px;margin:28px 0 8px;color:var(--fg);font-weight:800;letter-spacing:-.02em}
 h3 .en{font-size:13px;letter-spacing:0;font-weight:400}
 /* ── 표·카드·공통 조각 ── 작은 글자는 전부 12px 이상으로 둔다 ── */
@@ -362,8 +362,8 @@ flex-shrink:0;background:var(--line);box-shadow:0 12px 32px #0009}
 .watch-lead{margin:14px 0 0;font-size:16px;line-height:1.55;font-weight:600}
 .watch-lead b{color:var(--board)}
 .watch-lead small{display:block;margin-top:3px;color:var(--dim);font-size:12px}
-.work-title h2{margin:0;overflow-wrap:anywhere;font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
-.work-title h2 .n{display:block;margin:4px 0 0;letter-spacing:0;font-size:14px;font-weight:400}
+.work-title h2,.work-title .ptitle{margin:0;overflow-wrap:anywhere;font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.work-title h2 .n,.work-title .ptitle .n{display:block;margin:4px 0 0;letter-spacing:0;font-size:14px;font-weight:400}
 .work-title .n{overflow-wrap:anywhere}
 .tmdb-logo{display:block;margin:16px 0;width:100px;height:auto}
 .detail td,.detail th{overflow-wrap:anywhere}
@@ -537,7 +537,7 @@ background:transparent;border:1px solid var(--line);border-radius:8px;cursor:poi
 .wposter{width:100%;aspect-ratio:2/3;height:auto;object-fit:cover;border-radius:14px;background:var(--card);
 box-shadow:0 24px 60px #0009;display:block}
 .wside{min-width:0}
-.wside .work-title h2{font-size:38px;letter-spacing:-.045em}
+.wside .work-title h2,.wside .work-title .ptitle{font-size:38px;letter-spacing:-.045em}
 .wside .facts{margin:18px 0 0}
 .wposter-a{display:contents}
 /* 12-13 큰 장면 사진 + 묻는 말별 답 */
@@ -547,6 +547,7 @@ box-shadow:0 24px 60px #0009;display:block}
 .whero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,var(--bg,#0c182b) 100%)}
 .whead.on{position:relative;z-index:1;margin-top:0}
 .whead.on .work-title{padding-top:118px}
+.wsched{font-size:15px;line-height:1.6;margin:0;color:var(--fg)}.wsched a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .wtop{font-size:17px;line-height:1.6;font-weight:600;margin:14px 0 0;color:var(--fg)}
 .wppl{grid-column:1/-1;margin:4px 0 0}.wppl .cast-list{grid-template-columns:1fr}.wppl .cast-list li{font-size:16px;line-height:1.6;padding:9px 0}.wppl .cast-list li span{color:var(--dim)}.wppl-lead{font-size:16px;line-height:1.65;margin:2px 0 8px}
 .wans{margin:16px 0 0}.wans div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}
@@ -635,8 +636,8 @@ color:var(--fg);font-size:18px;cursor:pointer}
 @media (max-width:560px){
  .wrap{padding-left:12px;padding-right:12px}
  header .wrap{padding-top:5px;padding-bottom:5px}
- h1{font-size:17px}.sub{font-size:12px}
- h2{font-size:16px;margin:16px 0 8px}
+ h1:where(:not(.ptitle)),.brand{font-size:17px}.sub{font-size:12px}
+ h2,:where(h1.ptitle){font-size:16px;margin:16px 0 8px}
  .home-title{font-size:22px}
  .row{grid-template-columns:30px 40px 40px minmax(0,1fr) 46px;gap:8px;padding:6px 0;min-height:70px}
  .row .r{font-size:28px}
@@ -665,10 +666,10 @@ color:var(--fg);font-size:18px;cursor:pointer}
  .story{padding:16px}
  .wside{display:contents}
  .wside>*:not(.work-title){grid-column:1/-1}
- .whead.ppl .wside>*:not(.work-title){order:3}.whead.ppl .wside>.wtop,.whead.ppl .wside>.qajump{order:1}.whead.ppl>.wppl{order:2}
+ .whead.ppl .wside>*:not(.work-title){order:3}.whead.ppl .wside>.wtop,.whead.ppl .wside>.wsched,.whead.ppl .wside>.qajump{order:1}.whead.ppl>.wppl{order:2}
  .whead.ppl .wside>.wtop{margin:2px 0 0}.whead.ppl .wside>.qajump{margin:0}
  .wside .work-title{align-self:end}
- .wside .work-title h2{font-size:26px}
+ .wside .work-title h2,.wside .work-title .ptitle{font-size:26px}
  .wside .facts{margin:4px 0 0;grid-template-columns:repeat(4,minmax(0,1fr))}
  .wside .fact:nth-child(4){border-left:1px solid var(--line);padding-left:12px}
  .wside .fact:nth-child(n+4){border-top:none}
@@ -729,8 +730,8 @@ color:var(--fg);font-size:18px;cursor:pointer}
 <meta property="og:locale" content="ko_KR">
 <meta name="google-adsense-account" content="ca-pub-4525542535353682">
 </head><body class="detail">
-<header><div class="wrap shead"><h1><a class="logo" href="https://ottchart.com/" aria-label="OTT차트"><svg class="logo-mk" viewBox="0 0 88 34" width="78" height="30" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#ffd23f"/><path d="M12 10.5Q12 8.6 13.7 9.5L25 15.6Q26.6 17 25 18.4L13.7 24.5Q12 25.4 12 23.5z" fill="#0a1526"/><path d="M38 3h24v7h-8.5v21h-7V10H38zM64 3h24v7h-8.5v21h-7V10H64z" fill="#fff"/></svg><span class="logo-w">차트</span></a></h1><p class="sub">285주 기록 · 누적 94개국</p><div class="htools"></div><!--/htools--><nav><a href="https://ottchart.com/">이번 주</a><a href="https://ottchart.com/ott">OTT별</a><a href="https://ottchart.com/search" aria-current="page">작품 찾기</a><a href="https://ottchart.com/records">기록</a><a href="https://ottchart.com/global">세계</a><a href="https://ottchart.com/prices" class="nav-price">요금·할인</a></nav></div></header>
-<div class="wrap"><div class="whead nop"><div class="wside"><div class="work-title"><h2>자백<span class="n">Confession</span><span class="tag">영화</span></h2></div><div class="wwatch"><b>볼 수 있는 곳</b><p class="none">아직 확인하지 못했습니다</p></div><p class="work-sum">연인이 밀실에서 숨진 채 발견돼 용의자가 된 사업가가 변호사와 함께 사건을 처음부터 다시 맞춰 보는 한국 스릴러다.</p><dl class="wans"><div><dt>출연</dt><dd><b>소지섭 · 김윤진 · 나나</b></dd></div><div><dt>볼지 말지</dt><dd><b>한국 TOP10 4주, 그중 1주 1위</b><span>2022년 10월 26일 극장에서 개봉한 105분짜리 영화다. 소지섭과 김윤진이 마주 앉아 풀어 가는 이야기라 대화로 조이는 스릴러를 좋아하면 맞는다.</span></dd></div></dl></div></div><section class="cast" aria-label="출연진"><h3>자백 출연진 <span class="en">9명</span></h3><ul class="cast-list"><li>소지섭</li><li>김윤진</li><li>나나</li><li>최광일</li><li>홍서준</li><li>박미현</li><li>서영주</li><li>황선희</li><li>한갑수</li></ul><p class="makers">감독 <b>윤종석</b></p><p class="via">넷플릭스 한국 표기 · 10월 4일 확인</p><div class="actor-more"><b>이 배우들의 다른 작품</b><ul><li><b>소지섭</b> <a href="https://ottchart.com/works/alienoid-part-1-films" data-goatcounter-click="work-actor-confession-films">외계+인 1부</a> · <a href="https://ottchart.com/works/mercy-for-none-tv" data-goatcounter-click="work-actor-confession-films">광장</a> · <a href="https://ottchart.com/works/a-company-man-films" data-goatcounter-click="work-actor-confession-films">회사원</a></li><li><b>김윤진</b> <a href="https://ottchart.com/works/money-heist-korea-joint-economic-area-tv" data-goatcounter-click="work-actor-confession-films">종이의 집: 공동경제구역</a> · <a href="https://ottchart.com/works/dog-days-films" data-goatcounter-click="work-actor-confession-films">도그데이즈</a> · <a href="https://ottchart.com/works/shiri-films" data-goatcounter-click="work-actor-confession-films">쉬리</a></li><li><b>나나</b> <a href="https://ottchart.com/works/glitch-tv" data-goatcounter-click="work-actor-confession-films">글리치</a> · <a href="https://ottchart.com/works/the-swindlers-films" data-goatcounter-click="work-actor-confession-films">꾼</a> · <a href="https://ottchart.com/works/mask-girl-tv" data-goatcounter-click="work-actor-confession-films">마스크걸</a></li><li><b>최광일</b> <a href="https://ottchart.com/works/hometown-tv" data-goatcounter-click="work-actor-confession-films">홈타운</a></li></ul></div></section><section class="rv" id="rv" data-w="confession-films" data-n="자백" data-i=""><h3>자백 봤다면 별점 <span class="rv-sum"></span></h3><form autocomplete="off"><span class="rv-stars" aria-label="별점"><button type="button" aria-label="1점">★</button><button type="button" aria-label="2점">★</button><button type="button" aria-label="3점">★</button><button type="button" aria-label="4점">★</button><button type="button" aria-label="5점">★</button></span><input name="t" maxlength="100" placeholder="한 줄 남기기 (선택 · 스포일러 없이)"><button class="rv-go" type="submit">남기기</button></form><p class="rv-msg"></p><ul class="rv-list"></ul><button type="button" class="rv-more" hidden></button><script>(function(){var b=document.getElementById('rv');if(!b)return;
+<header><div class="wrap shead"><p class="brand"><a class="logo" href="https://ottchart.com/" aria-label="OTT차트"><svg class="logo-mk" viewBox="0 0 88 34" width="78" height="30" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#ffd23f"/><path d="M12 10.5Q12 8.6 13.7 9.5L25 15.6Q26.6 17 25 18.4L13.7 24.5Q12 25.4 12 23.5z" fill="#0a1526"/><path d="M38 3h24v7h-8.5v21h-7V10H38zM64 3h24v7h-8.5v21h-7V10H64z" fill="#fff"/></svg><span class="logo-w">차트</span></a></p><p class="sub">285주 기록 · 누적 94개국</p><div class="htools"></div><!--/htools--><nav><a href="https://ottchart.com/">이번 주</a><a href="https://ottchart.com/ott">OTT별</a><a href="https://ottchart.com/search" aria-current="page">작품 찾기</a><a href="https://ottchart.com/records">기록</a><a href="https://ottchart.com/global">세계</a><a href="https://ottchart.com/prices" class="nav-price">요금·할인</a></nav></div></header>
+<div class="wrap"><div class="whead nop"><div class="wside"><div class="work-title"><h1 class="ptitle">자백<span class="n">Confession</span><span class="tag">영화</span></h1></div><div class="wwatch"><b>볼 수 있는 곳</b><p class="none">아직 확인하지 못했습니다</p></div><p class="work-sum">연인이 밀실에서 숨진 채 발견돼 용의자가 된 사업가가 변호사와 함께 사건을 처음부터 다시 맞춰 보는 한국 스릴러다.</p><dl class="wans"><div><dt>출연</dt><dd><b>소지섭 · 김윤진 · 나나</b></dd></div><div><dt>볼지 말지</dt><dd><b>한국 TOP10 4주, 그중 1주 1위</b><span>2022년 10월 26일 극장에서 개봉한 105분짜리 영화다. 소지섭과 김윤진이 마주 앉아 풀어 가는 이야기라 대화로 조이는 스릴러를 좋아하면 맞는다.</span></dd></div></dl></div></div><section class="cast" aria-label="출연진"><h3>자백 출연진 <span class="en">9명</span></h3><ul class="cast-list"><li>소지섭</li><li>김윤진</li><li>나나</li><li>최광일</li><li>홍서준</li><li>박미현</li><li>서영주</li><li>황선희</li><li>한갑수</li></ul><p class="makers">감독 <b>윤종석</b></p><p class="via">넷플릭스 한국 표기 · 10월 4일 확인</p><div class="actor-more"><b>이 배우들의 다른 작품</b><ul><li><b>소지섭</b> <a href="https://ottchart.com/works/alienoid-part-1-films" data-goatcounter-click="work-actor-confession-films">외계+인 1부</a> · <a href="https://ottchart.com/works/mercy-for-none-tv" data-goatcounter-click="work-actor-confession-films">광장</a> · <a href="https://ottchart.com/works/a-company-man-films" data-goatcounter-click="work-actor-confession-films">회사원</a></li><li><b>김윤진</b> <a href="https://ottchart.com/works/money-heist-korea-joint-economic-area-tv" data-goatcounter-click="work-actor-confession-films">종이의 집: 공동경제구역</a> · <a href="https://ottchart.com/works/dog-days-films" data-goatcounter-click="work-actor-confession-films">도그데이즈</a> · <a href="https://ottchart.com/works/shiri-films" data-goatcounter-click="work-actor-confession-films">쉬리</a></li><li><b>나나</b> <a href="https://ottchart.com/works/glitch-tv" data-goatcounter-click="work-actor-confession-films">글리치</a> · <a href="https://ottchart.com/works/the-swindlers-films" data-goatcounter-click="work-actor-confession-films">꾼</a> · <a href="https://ottchart.com/works/mask-girl-tv" data-goatcounter-click="work-actor-confession-films">마스크걸</a></li><li><b>최광일</b> <a href="https://ottchart.com/works/hometown-tv" data-goatcounter-click="work-actor-confession-films">홈타운</a></li></ul></div></section><section class="rv" id="rv" data-w="confession-films" data-n="자백" data-i=""><h3>자백 봤다면 별점 <span class="rv-sum"></span></h3><form autocomplete="off"><span class="rv-stars" aria-label="별점"><button type="button" aria-label="1점">★</button><button type="button" aria-label="2점">★</button><button type="button" aria-label="3점">★</button><button type="button" aria-label="4점">★</button><button type="button" aria-label="5점">★</button></span><input name="t" maxlength="100" placeholder="한 줄 남기기 (선택 · 스포일러 없이)"><button class="rv-go" type="submit">남기기</button></form><p class="rv-msg"></p><ul class="rv-list"></ul><button type="button" class="rv-more" hidden></button><script>(function(){var b=document.getElementById('rv');if(!b)return;
 if(!/ottchart\.com$|ottchart\.pages\.dev$|^127\.0\.0\.1$|^localhost$/.test(location.hostname)){b.hidden=true;return}
 var w=b.getAttribute('data-w'),N=b.getAttribute('data-n')||'',I=b.getAttribute('data-i')||'',L=b.querySelector('.rv-list'),H=b.querySelector('.rv-sum'),F=b.querySelector('form'),M=b.querySelector('.rv-msg'),st=0;
 function star(n){return '★★★★★'.slice(0,n)+'<i>'+'★★★★★'.slice(n)+'</i>'}
