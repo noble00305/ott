@@ -754,7 +754,7 @@ function row(w,n){
  var img=w.i?'<img src="'+esc(w.i)+'" alt="" loading="lazy" width="342" height="513">':'<span class="pimg none"></span>';
  var a=w.u?'<a class="pcard" href="works/'+w.u+'">':'<a class="pcard" href="'+esc(w.x)+'" rel="noopener noreferrer" target="_blank">';
  return a+img+'<span class="pt">'+esc(w.k||w.e)+'</span><span class="pm">'+meta+
-  (w.u?' · <b>최고 '+w.p+'위</b>':'')+'</span></a>'}
+  (w.u?' · <b>'+(w.p?'최고 '+w.p+'위':esc(w.s||''))+'</b>':'')+'</span></a>'}
 function run(){
  var on=F.c.value||F.g.value||F.v.value||F.r.value;clr.hidden=!on;
  if(state==='failed'){say(FAIL,'error');return}
