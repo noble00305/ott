@@ -714,6 +714,27 @@ color:var(--fg);font-size:18px;cursor:pointer}
  .orow .n{font-size:24px}.orow .po{width:44px;height:66px}
  .orow .rec,.orow .ext{grid-column:3}
 }
+@media (max-width:560px){
+ /* 12-27 대표님 「ui/ux는 최상으로」 — 폰에서 누르는 자리 44픽셀 · 글자 12픽셀 이상 */
+ nav:not(.tabs):not(.qtop){gap:0;justify-content:space-between}
+ .shead>nav a{min-width:44px;padding:12px 1px 9px;text-align:center}
+ h1:where(:not(.ptitle)) a.logo,.brand a.logo{min-height:44px}
+ .lsel{font-size:16px;min-height:44px}
+ .comingw li,.row,.qtop li{position:relative}
+ .comingw li{min-height:44px}
+ .comingw li a::after,.row .t>a:first-child::after,.qtop li a::after{content:"";position:absolute;inset:0}
+ .qtop a{position:static}
+ .qtop small,.row .m,.row .m .new,.pgrid.six .pm,.pcard .pm{font-size:12px}
+ .chip,.tabs a,.anchors a,.pick button,.pick.kinds button,.hub-chips .btn2,.btn2,.filters select{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+ .chip,.tabs a,.anchors a,.pick button,.pick.kinds button{min-width:44px;padding-top:4px;padding-bottom:4px}
+ .hctl button{width:44px;height:44px}
+ details.fold>summary,details.faq>summary{padding:10px 0;min-height:44px;box-sizing:border-box}
+ .actor-more li{line-height:2.2}
+ .actor-more li a,td>a,.home-foot a,p.note>a,.guide-src a{display:inline-block;min-width:44px;padding:13px 0}
+ li>a[data-goatcounter-click^="work-sim"]{display:inline-flex;align-items:center;min-width:44px;min-height:44px}
+ .qabox .via a{display:inline-block;padding:12px 0;margin:-8px 0}
+ td>a{padding:12px 0;margin:-8px 0}
+}
 </style>
 <link rel="preload" as="image" href="https://noble00305.github.io/ott-img/assets/wide/dRgfr6i95s4qEZkdtWdJP495E75.webp" fetchpriority="high">
 <link rel="preconnect" href="https://noble00305.github.io">
